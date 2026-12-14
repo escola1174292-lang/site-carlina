@@ -253,7 +253,7 @@ footer a:hover{color:#fff;text-decoration:underline}
 <div class="view on" id="v-inicio">
  <section class="bn" aria-roledescription="carrossel" aria-label="Destaques">
   <div class="bn-track" id="bt">
-   <div class="slide s1"><span class="q1"></span><span class="q2"></span><div class="in one"><div><h1>Educação pública, conhecimento e <em>transformação social.</em></h1><p class="lead">Uma escola pública que acolhe, forma e abre caminhos em Paulo Afonso, no Território de Itaparica.</p><div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn r" href="#institucional">Conheça o Colégio</a><a class="btn o" href="#ensino">Cursos e modalidades</a></div></div></div></div>
+   <div class="slide s1"><span class="q1"></span><span class="q2"></span><div class="in one"><div><h1>Entre saberes e fazeres, construímos <em>futuros.</em></h1><p class="lead">Uma escola pública que acolhe, forma e abre caminhos em Paulo Afonso, no Território de Itaparica.</p><div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn r" href="#institucional">Conheça o Colégio</a><a class="btn o" href="#ensino">Cursos e modalidades</a></div></div></div></div>
    <div class="slide s3"><div class="in odsb"><div class="selo-faixa"><img src="img/brasao-c.png" alt="Colégio Estadual Carlina Barbosa de Deus"><div class="st"><h2>Escola com Selo ODS</h2><p>O Colégio Estadual Carlina Barbosa de Deus é uma instituição certificada pelo Selo ODS Educação 2026, do Instituto Selo Social, graças a projetos que conectam a escola aos Objetivos de Desenvolvimento Sustentável.</p></div><img src="img/selo-ods.jpg" alt="Selo ODS Educação 2026"></div></div></div>
   </div>
   <div class="bn-ctl"><button class="arr" aria-label="Destaque anterior" onclick="bn(-1)">‹</button><span id="dots" style="display:flex;gap:8px;align-items:center"></span><button class="arr" aria-label="Próximo destaque" onclick="bn(1)">›</button></div>
@@ -279,7 +279,7 @@ footer a:hover{color:#fff;text-decoration:underline}
  </div></section>
 
 
- <section class="mat-band"><div class="wrap"><div><h2>Venham ser Carlina</h2><p style="color:var(--navy);font-size:1.15rem;max-width:520px;margin-top:8px">Colégio Carlina é lugar de gente feliz. Conheça os cursos e fale com a secretaria.</p></div><a class="btn r" href="#ensino">Saiba como se matricular</a></div></section>
+ <section class="mat-band"><div class="wrap"><div><h2>Vem ser Carlina!</h2><p style="color:var(--navy);font-size:1.15rem;max-width:520px;margin-top:8px">Colégio Carlina é lugar de gente feliz. Conheça os cursos e fale com a secretaria.</p></div><a class="btn r" href="#ensino">Saiba como se matricular</a></div></section>
 </div>
 
 <!-- INSTITUCIONAL -->
@@ -468,7 +468,7 @@ $('#inst').innerHTML=CFG.inst.map((x,i)=>`<div class="box ${['','r','b','n'][i%4
 function instD(i){const x=CFG.inst[i];let extra='<p class="note">Conteúdo oficial a informar pela gestão. Nenhum dado foi inventado.</p>';
  if(i===0)extra=`<p>Fundado em 1992, o Colégio Estadual Carlina Barbosa de Deus tem 34 anos de história em Paulo Afonso.</p><p class="note">Linha do tempo e gestões anteriores: <span class="tbd">a levantar com a direção, com fonte</span></p>`;
  if(i===3)extra=`<dl class="dl"><div><dt>Direção</dt><dd>Ana Paula Canário</dd></div><div><dt>Vice-direção</dt><dd>Valéria Cristina</dd></div><div><dt>Equipe gestora</dt><dd>Jamile Coelho <span class="tbd">função a confirmar</span></dd></div><div><dt>Coordenação pedagógica</dt><dd>Marcelo Lima, Lucineide Teixeira Lima da Silva <span class="tbd">confirmar funções</span></dd></div></dl>`;
- if(i===2)extra='<p class="note">Missão, visão e valores: texto oficial <span class="tbd">a informar</span>. O texto "Educação pública, conhecimento e transformação social" é só proposta de comunicação.</p>';
+ if(i===2)extra='<p class="note">Missão, visão e valores: texto oficial <span class="tbd">a informar</span>. O lema "Entre saberes e fazeres, construímos futuros" foi sugerido pela coordenação e aguarda aprovação da direção.</p>';
  const d=$('#instD');d.innerHTML=`<h3>${x[0]}</h3><p style="color:var(--mut)">${x[1]}</p>${extra}`;d.scrollIntoView({behavior:'smooth',block:'nearest'})}
 instD(0);
 /* ensino */
