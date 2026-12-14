@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Colégio Estadual Carlina Barbosa de Deus · Proposta de site v2</title>
+<meta name="claude:search" content="Protótipo navegável do site institucional de uma escola pública estadual da Bahia. Tem banner com troca manual, acessos rápidos, números editáveis, notícias com filtros, agenda em calendário, projetos, páginas de ensino e cursos técnicos, espaço pedagógico por público e central de serviços. Visual em azul, vermelho e branco com cores por turno.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b2a63;--navy2:#0a1f4a;--blue:#1f5fbf;--sky:#e9f1fc;--yellow:#f7b500;--red:#e3202b;--green:#1d7a46;--mat:#1f5fbf;--ves:#e8531f;--not:#1d8a4d;--ink:#1d2738;--mut:#4d5a72;--bg:#fbfaf7;--line:#e2deD3;--line:#e6e2d8;--r:20px}
+html{font-size:100%}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:1.0625rem;line-height:1.6}
+h1,h2,h3,h4{font-family:Poppins,Inter,sans-serif;line-height:1.15;color:var(--navy)}
+a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--yellow);color:var(--navy);padding:10px 16px;border-radius:10px;font-weight:600;z-index:200}.skip:focus{left:8px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.eyebrow{font:600 .8rem Poppins,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red)}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 1rem Poppins,sans-serif;padding:14px 26px;border-radius:999px;border:2px solid transparent;cursor:pointer;transition:.2s;min-height:48px}
+.btn.y{background:var(--yellow);color:var(--navy)}.btn.y:hover{transform:translateY(-2px)}
+.btn.o{border-color:#fff;color:#fff}.btn.o:hover{background:#fff;color:var(--navy)}
+.btn.n{background:var(--navy);color:#fff}.btn.n:hover{background:var(--blue)}
+.pill{font:600 .75rem Poppins;padding:4px 11px;border-radius:999px;display:inline-block}
+.pill.mat{background:var(--mat);color:#fff}.pill.ves{background:var(--ves);color:#fff}.pill.not{background:var(--not);color:#fff}
+.tbd{display:inline-block;font:600 .72rem Poppins;background:#fff3c7;color:#6a5200;border:1px dashed var(--yellow);border-radius:999px;padding:2px 10px;vertical-align:middle}
+/* top */
+.top{background:var(--navy2);color:#d7e2f7;font-size:.875rem}
+.top .wrap{display:flex;justify-content:space-between;gap:12px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap;align-items:center}
+.acs{display:flex;gap:6px;align-items:center}
+.acs button{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:8px;min-width:36px;height:32px;padding:0 10px;cursor:pointer;font-weight:600}
+.acs button:hover{background:var(--yellow);color:var(--navy)}
+header.h{background:#fff;position:sticky;top:0;z-index:60;border-bottom:1px solid var(--line)}
+header.h .wrap{display:flex;align-items:center;justify-content:space-between;height:82px;gap:14px}
+.brand{display:flex;align-items:center;gap:12px;flex:none}
+.brand img{width:54px;height:54px}
+.brand div{max-width:215px}.brand b{font:700 .8rem/1.15 Poppins;color:var(--navy);display:block}
+.brand span{font-size:.72rem;color:var(--mut);display:block;line-height:1.3}
+nav.m>ul{display:flex;list-style:none;gap:0;align-items:center}
+nav.m>ul>li>a{font:600 .74rem Poppins;letter-spacing:.02em;color:var(--navy);padding:10px 8px;border-radius:10px;display:block}
+nav.m>ul>li>a:hover,nav.m>ul>li>a.on{background:var(--sky)}
+.srch{display:flex;align-items:center;background:var(--sky);border-radius:999px;padding:0 6px 0 14px;height:42px}
+.srch input{border:0;background:none;outline:0;width:84px;font:inherit;font-size:.9rem;color:var(--ink)}
+.srch button{border:0;background:var(--navy);color:#fff;width:32px;height:32px;border-radius:50%;cursor:pointer}
+.burger{display:none;background:var(--navy);color:#fff;border:0;border-radius:12px;width:46px;height:46px;font-size:22px;cursor:pointer}
+/* banner */
+.bn{position:relative;background:var(--navy);color:#fff;overflow:hidden}
+.bn-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.bn-track::-webkit-scrollbar{display:none}
+.slide{min-width:100%;scroll-snap-align:start;position:relative;isolation:isolate;overflow:hidden}
+.slide .in{max-width:1180px;margin:0 auto;padding:70px 24px 120px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;min-height:520px}
+.slide h2,.slide h1{color:#fff;font-size:clamp(2rem,5vw,3.9rem);font-weight:800;letter-spacing:-.02em}
+.slide h2 em,.slide h1 em{font-style:normal;color:var(--yellow)}
+.slide p.lead{font-size:1.2rem;color:#d6e2fa;max-width:540px;margin:16px 0 28px}
+.s1{background:linear-gradient(100deg,var(--navy) 35%,rgba(11,42,99,.7)),url(img/fachada.jpg) right center/cover}
+.s2{background:linear-gradient(100deg,var(--navy) 30%,rgba(11,42,99,.5)),url(img/pat-azul.jpg) center/cover}
+.s3{background:linear-gradient(100deg,var(--navy2) 30%,rgba(11,42,99,.6)),url(img/fundo-azul.jpg) center/cover}
+.slide .vis{display:flex;justify-content:center}
+.slide .vis img{width:min(300px,70%);border-radius:50%;box-shadow:0 20px 50px rgba(0,0,0,.4);background:#fff}
+.slide .vis img.sq{border-radius:28px;padding:10px}
+.q1{position:absolute;right:-90px;top:-90px;width:280px;height:280px;border-radius:50%;background:var(--yellow);z-index:-1;opacity:.9}
+.q2{position:absolute;left:-100px;bottom:-100px;width:240px;height:240px;border-radius:50%;background:var(--red);z-index:-1}
+.bn-ctl{position:absolute;left:0;right:0;bottom:22px;display:flex;justify-content:center;gap:14px;align-items:center}
+.bn-ctl button{border:0;cursor:pointer}
+.dot{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.4)}.dot.on{background:var(--yellow);width:34px;border-radius:8px}
+.arr{width:44px;height:44px;border-radius:50%;background:#fff;color:var(--navy);font-size:1.2rem;font-weight:700}
+.prop{font:500 .78rem Inter;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:4px 12px;margin-bottom:14px;display:inline-block}
+/* acessos */
+.acc{margin-top:-30px;position:relative;z-index:5}
+.acc .grid{background:#fff;border-radius:24px;box-shadow:0 20px 50px rgba(11,42,99,.14);padding:12px;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.acc a{padding:14px 8px;text-align:center;border-radius:16px;font:600 .82rem/1.25 Poppins;color:var(--navy);transition:.2s;display:block}
+.acc a:hover{background:var(--sky);transform:translateY(-3px)}
+.acc i{font-style:normal;display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--sky);margin:0 auto 6px;font-size:1.3rem}
+.acc small{display:block;font:400 .68rem Inter;color:var(--mut);margin-top:2px}
+section.s{padding:76px 0}
+.hd{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:30px;flex-wrap:wrap}
+.hd h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:700;margin-top:6px}
+.more{font:600 .95rem Poppins;color:var(--blue);border-bottom:2px solid var(--yellow);cursor:pointer;background:none;border-top:0;border-left:0;border-right:0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:.25s;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.card:hover{transform:translateY(-5px);box-shadow:0 22px 44px rgba(11,42,99,.13)}
+.cov{aspect-ratio:3/2;background-size:cover;background-position:center;display:flex;align-items:end;padding:12px}
+.cov.a{background-image:linear-gradient(0deg,rgba(11,42,99,.85),transparent 70%),url(img/pat-azul.jpg)}
+.cov.b{background-image:linear-gradient(0deg,rgba(11,42,99,.85),transparent 70%),url(img/pat-amarelo.jpg)}
+.cov.c{background-image:linear-gradient(0deg,rgba(11,42,99,.85),transparent 70%),url(img/fundo-azul.jpg)}
+.cov.g{background:linear-gradient(0deg,rgba(18,80,45,.9),rgba(29,122,70,.4)),url(img/pat-azul.jpg) center/cover}
+.cat{font:600 .72rem Poppins;letter-spacing:.08em;text-transform:uppercase;background:var(--yellow);color:var(--navy);padding:5px 12px;border-radius:999px}
+.card .b{padding:18px 20px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:1.1rem;font-weight:600}.card p{color:var(--mut);font-size:.95rem}
+.card time{font-size:.8rem;color:var(--mut);margin-top:auto}
+.card .sm{font:600 .85rem Poppins;color:var(--blue)}
+/* numeros */
+.nums{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.nums::before{content:"";position:absolute;inset:0;background:url(img/pat-azul.jpg) center/cover;opacity:.3}
+.nums .wrap{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:18px;text-align:center;padding-top:54px;padding-bottom:20px}
+.nums b{display:block;font:800 clamp(2rem,4vw,3rem)/1 Poppins;color:var(--yellow)}
+.nums span{font-size:.9rem;color:#d4e0f7;display:block;margin-top:4px}
+.nums span.tbd{display:inline-block;color:#6a5200;margin-top:6px}.nums .ref{position:relative;text-align:center;padding-bottom:36px;font-size:.82rem;color:#b8c9ea}
+/* agenda */
+.ag{display:grid;grid-template-columns:1.1fr .9fr;gap:30px}
+.cal{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.cal-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.cal-h button{background:var(--sky);border:0;border-radius:10px;width:40px;height:40px;cursor:pointer;color:var(--navy);font-weight:700}
+.cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal-g .w{font:600 .75rem Poppins;color:var(--mut);padding:6px 0}
+.cal-g button{border:0;background:#f6f5f1;border-radius:10px;aspect-ratio:1;font:500 .9rem Inter;cursor:pointer;position:relative;color:var(--ink)}
+.cal-g button:hover{background:var(--sky)}.cal-g button.sel{background:var(--navy);color:#fff}
+.cal-g button.ev::after{content:"";position:absolute;bottom:5px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--red)}
+.cal-g button.sel.ev::after{background:var(--yellow)}
+.cal-g .e{visibility:hidden}
+.evl{display:grid;gap:12px;align-content:start}
+.evi{background:#fff;border:1px solid var(--line);border-left:6px solid var(--blue);border-radius:14px;padding:14px 18px}
+.evi b{font-family:Poppins;color:var(--navy)}.evi small{display:block;color:var(--mut)}
+/* ensino / projetos */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.tabs button,.filt button{font:600 .88rem Poppins;border:1.5px solid var(--navy);color:var(--navy);background:#fff;padding:9px 18px;border-radius:999px;cursor:pointer;min-height:42px}
+.tabs button.on,.tabs button:hover,.filt button.on,.filt button:hover{background:var(--navy);color:#fff}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.box{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;border-top:7px solid var(--yellow)}
+.box h3{font-size:1.25rem;margin-bottom:8px}.box p,.box li{color:var(--mut);font-size:.97rem}
+.box ul{margin:10px 0 0 18px}
+.box.r{border-top-color:var(--red)}.box.b{border-top-color:var(--blue)}.box.n{border-top-color:var(--navy)}.box.g{border-top-color:var(--green)}
+.box button.lk{margin-top:14px;background:none;border:0;color:var(--blue);font:600 .9rem Poppins;cursor:pointer;border-bottom:2px solid var(--yellow)}
+.detail{background:#fff;border:1px solid var(--line);border-radius:26px;padding:34px;margin-top:26px}
+.detail.g{background:linear-gradient(180deg,#eef8f1,#fff);border-color:#bfe0cb}
+.detail h3{font-size:1.7rem;margin-bottom:6px}
+.dl{display:grid;grid-template-columns:1fr 1fr;gap:12px 28px;margin-top:20px}
+.dl div{border-top:1px solid var(--line);padding-top:10px}
+.dl dt{font:600 .78rem Poppins;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+.dl dd{color:var(--mut);font-size:.97rem}
+.note{background:#fff7dc;border:1px dashed var(--yellow);border-radius:14px;padding:14px 18px;font-size:.9rem;color:#6a5200;margin:22px 0}
+.ph-hero{background:var(--navy);color:#fff;padding:56px 0 50px;position:relative;overflow:hidden;isolation:isolate}
+.ph-hero::before{content:"";position:absolute;inset:0;background:url(img/pat-azul.jpg) center/cover;opacity:.4;z-index:-1}
+.ph-hero.g{background:#12502d}
+.ph-hero h1{color:#fff;font-size:clamp(2rem,5vw,3.3rem);font-weight:800}
+.ph-hero p{color:#d3def5;max-width:640px;margin-top:10px;font-size:1.1rem}
+.crumb{font-size:.85rem;color:#a9bde8;margin-bottom:12px}.crumb a:hover{color:var(--yellow)}
+.filt{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px;align-items:center}
+.filt select{font:500 .92rem Inter;border:1.5px solid var(--navy);border-radius:12px;padding:10px 12px;background:#fff;color:var(--ink);min-height:44px}
+.empty{padding:40px;text-align:center;color:var(--mut);background:#fff;border:1px dashed var(--line);border-radius:18px}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.gal div{aspect-ratio:1;border-radius:16px;background:var(--sky) url(img/pat-azul.jpg) center/cover;display:flex;align-items:end;padding:10px;color:#fff;font:600 .78rem Poppins}
+.sv{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.svc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;gap:14px;align-items:flex-start}
+.svc i{font-style:normal;font-size:1.5rem;width:48px;height:48px;border-radius:14px;background:var(--sky);display:grid;place-items:center;flex:none}
+.svc b{font-family:Poppins;color:var(--navy);display:block}.svc small{color:var(--mut)}
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.ctl{display:grid;gap:12px}
+.ctl .r{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 20px;display:flex;gap:14px;align-items:center}
+.ctl .r i{font-style:normal;font-size:1.4rem;width:46px;height:46px;border-radius:12px;background:var(--sky);display:grid;place-items:center;flex:none}
+.map{background:linear-gradient(135deg,var(--sky),#d6e4fa);border-radius:24px;min-height:320px;display:grid;place-items:center;text-align:center;color:var(--navy);padding:30px;font:600 1.1rem Poppins}
+.ods{display:flex;align-items:center;gap:22px;background:var(--sky);border-radius:24px;padding:22px 28px;flex-wrap:wrap}
+.ods img{width:96px;height:96px;border-radius:50%}
+.mat-band{background:var(--yellow);position:relative;overflow:hidden}
+.mat-band::before{content:"";position:absolute;inset:0;background:url(img/pat-amarelo.jpg) center/cover;opacity:.5}
+.mat-band .wrap{position:relative;display:flex;justify-content:space-between;align-items:center;gap:26px;flex-wrap:wrap;padding-top:54px;padding-bottom:54px}
+.mat-band h2{font-size:clamp(2rem,5vw,3.4rem);font-weight:800}
+footer{background:var(--navy2);color:#d3def5;padding:60px 0 26px}
+.fg{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.3fr;gap:32px}
+footer h4{color:#fff;font-size:1rem;margin-bottom:12px}
+footer ul{list-style:none;display:grid;gap:7px;font-size:.92rem}
+footer a:hover,footer button.fl:hover{color:var(--yellow)}
+footer button.fl{background:none;border:0;color:inherit;font:inherit;cursor:pointer;text-align:left}
+.logos{display:flex;gap:10px;align-items:center;margin-bottom:16px;flex-wrap:wrap}
+.logos .t{background:#fff;border-radius:16px;padding:8px;display:grid;place-items:center;height:74px}
+.logos .t img{height:56px;width:auto;max-width:none}
+.copy{border-top:1px solid rgba(255,255,255,.15);margin-top:40px;padding-top:20px;font-size:.85rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.view{display:none}.view.on{display:block;animation:in .35s}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+#res{position:fixed;inset:0;background:rgba(10,31,74,.6);z-index:150;display:none;align-items:start;justify-content:center;padding:90px 16px}
+#res.on{display:flex}
+#res .pn{background:#fff;border-radius:22px;max-width:640px;width:100%;max-height:75vh;overflow:auto;padding:24px}
+#res li{list-style:none;border-top:1px solid var(--line);padding:12px 0}
+#res li button{background:none;border:0;text-align:left;cursor:pointer;font:inherit;width:100%}
+#res li b{font-family:Poppins;color:var(--navy)}#res li small{display:block;color:var(--mut)}
+.tag{position:fixed;left:14px;bottom:14px;z-index:90;background:var(--navy);color:#fff;font:500 .8rem Inter;padding:9px 14px;border-radius:999px;box-shadow:0 10px 24px rgba(0,0,0,.25);display:flex;gap:10px;align-items:center}
+.tag button{background:none;border:0;color:var(--yellow);cursor:pointer;font-size:1rem}
+body.hc{--bg:#000;--ink:#fff;--mut:#f0f0f0;--line:#fff;--sky:#111;--navy:#ffe14d}
+body.hc *{background-image:none!important}
+body.hc .card,body.hc .box,body.hc .detail,body.hc .cal,body.hc .svc,body.hc .evi,body.hc .ctl .r,body.hc header.h,body.hc .acc .grid,body.hc .empty,body.hc #res .pn{background:#000!important;color:#fff;border-color:#fff}
+body.hc .slide,body.hc .hero,body.hc .nums,body.hc .ph-hero,body.hc footer,body.hc .top{background:#000!important}
+body.hc .slide h1,body.hc .slide h2,body.hc .ph-hero h1,body.hc .nums b{color:#ffe14d}
+body.hc .btn.n,body.hc .tabs button.on,body.hc .filt button.on{background:#ffe14d;color:#000}
+body.hc .mat-band{background:#222!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:1080px){
+ nav.m{display:none;position:absolute;left:0;right:0;top:82px;background:#fff;border-bottom:1px solid var(--line);padding:12px 24px 24px;max-height:75vh;overflow:auto}
+ nav.m.open{display:block}nav.m>ul{flex-direction:column;align-items:stretch}
+ nav.m>ul>li>a{padding:14px 10px;font-size:.95rem}
+ .burger{display:block}
+ .srch{display:none}.srch.show{display:flex}
+ .slide .in,.ag,.grid2,.ct,.dl{grid-template-columns:1fr}
+ .slide .vis{display:none}
+ .acc .grid{grid-template-columns:repeat(2,1fr)}
+ .cards,.grid3,.sv{grid-template-columns:1fr}
+ .nums .wrap{grid-template-columns:repeat(2,1fr)}
+ .fg{grid-template-columns:1fr 1fr}.gal{grid-template-columns:repeat(2,1fr)}
+ .brand span{display:none}
+}
+@media(max-width:560px){.fg{grid-template-columns:1fr}.top .l{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+
+<div class="top"><div class="wrap">
+ <div class="l">Secretaria da Educação do Estado da Bahia · NTE 24 · Paulo Afonso</div>
+ <div class="acs" role="group" aria-label="Recursos de acessibilidade"><button onclick="fz(-1)" aria-label="Diminuir fonte">A−</button><button onclick="fz(0)" aria-label="Fonte normal">A</button><button onclick="fz(1)" aria-label="Aumentar fonte">A+</button><button onclick="document.body.classList.toggle('hc')" aria-label="Alto contraste">Alto contraste</button></div>
+</div></div>
+
+<header class="h"><div class="wrap">
+ <a class="brand" href="#inicio" aria-label="Colégio Carlina, página inicial"><img src="img/brasao-c.png" alt="Brasão do Colégio Carlina"><div><b>Colégio Estadual Carlina Barbosa de Deus</b><span>Rede Estadual de Educação da Bahia · SEC/BA</span></div></a>
+ <nav class="m" id="nav" aria-label="Menu principal"><ul>
+  <li><a href="#inicio">INÍCIO</a></li><li><a href="#institucional">INSTITUCIONAL</a></li><li><a href="#ensino">ENSINO</a></li><li><a href="#pedagogico">PEDAGÓGICO</a></li><li><a href="#projetos">PROJETOS</a></li><li><a href="#noticias">NOTÍCIAS</a></li><li><a href="#servicos">SERVIÇOS</a></li><li><a href="#contato">CONTATO</a></li>
+ </ul></nav>
+ <form class="srch" id="srch" role="search" onsubmit="event.preventDefault();doSearch()"><input id="q" type="search" placeholder="Pesquisar" aria-label="Pesquisar no site"><button aria-label="Buscar">🔍</button></form>
+ <button class="burger" aria-label="Abrir menu" aria-expanded="false" onclick="toggleNav(this)">☰</button>
+</div></header>
+
+<main id="main">
+
+<!-- INICIO -->
+<div class="view on" id="v-inicio">
+ <section class="bn" aria-roledescription="carrossel" aria-label="Destaques">
+  <div class="bn-track" id="bt">
+   <div class="slide s1"><span class="q1"></span><span class="q2"></span><div class="in"><div><span class="prop">Proposta de comunicação, não é lema oficial</span><h1>Educação pública, conhecimento e <em>transformação social.</em></h1><p class="lead">Uma escola pública que acolhe, forma e abre caminhos em Paulo Afonso, no Território de Itaparica.</p><div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn y" href="#institucional">Conheça o Colégio</a><a class="btn o" href="#ensino">Cursos e modalidades</a></div></div><div class="vis"><img src="img/brasao-c.png" alt="Brasão do Colégio Carlina"></div></div></div>
+   <div class="slide s2"><span class="q1"></span><span class="q2"></span><div class="in"><div><h2>Venham ser <em>Carlina</em></h2><p class="lead">Gente, história e educação que transforma vidas. Fale com a escola e conheça o Carlina de perto.</p><div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn y" href="#ensino">Como se matricular</a><a class="btn o" href="#contato">Fale conosco</a></div></div><div class="vis"><img class="sq" src="img/fachada.jpg" alt="Fachada do Colégio Carlina, com o arco de pedras na entrada" style="border-radius:28px;aspect-ratio:1;object-fit:cover"></div></div></div>
+   <div class="slide s3"><span class="q1"></span><span class="q2"></span><div class="in"><div><h2>Selo ODS Educação <em>2026</em></h2><p class="lead">Dois projetos do Carlina foram reconhecidos pelo Instituto Selo Social. A educação que transforma também cuida do planeta.</p><a class="btn y" href="#projetos">Conheça os projetos</a></div><div class="vis"><img class="sq" src="img/selo-ods.jpg" alt="Selo ODS Educação 2026"></div></div></div>
+  </div>
+  <div class="bn-ctl"><button class="arr" aria-label="Destaque anterior" onclick="bn(-1)">‹</button><span id="dots" style="display:flex;gap:8px;align-items:center"></span><button class="arr" aria-label="Próximo destaque" onclick="bn(1)">›</button></div>
+ </section>
+
+ <div class="wrap acc"><div class="grid" id="quick"></div></div>
+
+ <section class="nums" aria-label="O Colégio em números"><div class="wrap" id="nums"></div><div class="ref" id="numref"></div></section>
+
+ <section class="s"><div class="wrap">
+  <div class="hd"><div><span class="eyebrow">Notícias e comunicados</span><h2>Fique por dentro</h2></div><button class="more" onclick="go('noticias')">Ver todas as notícias</button></div>
+  <div class="cards" id="homeNews"></div>
+ </div></section>
+
+ <section class="s" style="background:var(--sky)"><div class="wrap">
+  <div class="hd"><div><span class="eyebrow">Agenda escolar</span><h2>Próximos eventos</h2></div></div>
+  <div class="ag"><div class="cal" id="cal"></div><div class="evl" id="evl"></div></div>
+  <p class="note" style="margin-bottom:0">Eventos de exemplo, só para mostrar o calendário. A agenda real entra pelo painel ou por uma Agenda do Google da escola, incorporada aqui.</p>
+ </div></section>
+
+ <section class="s"><div class="wrap">
+  <div class="hd"><div><span class="eyebrow">Projetos em destaque</span><h2>Aprender fazendo</h2></div><button class="more" onclick="go('projetos')">Ver todos os projetos</button></div>
+  <div class="cards" id="homeProj"></div>
+ </div></section>
+
+ <section class="s" style="padding-top:0"><div class="wrap">
+  <div class="ods"><img src="img/selo-ods.jpg" alt="Selo ODS Educação 2026"><div style="flex:1;min-width:240px"><h3 style="font-size:1.4rem">Selo ODS Educação 2026</h3><p style="color:var(--mut)">O Carlina recebeu o selo do Instituto Selo Social por dois projetos aprovados. Cada projeto do site indica quando se relaciona com os Objetivos de Desenvolvimento Sustentável.</p></div></div>
+ </div></section>
+
+ <section class="s" style="padding-top:0"><div class="wrap">
+  <div class="hd"><div><span class="eyebrow">Galeria</span><h2>Momentos do Carlina</h2></div></div>
+  <div class="filt" id="galf"></div>
+  <div class="gal" id="gal"></div>
+  <p class="note">Espaços de exemplo. As fotos entram organizadas por evento, projeto e ano letivo, só com autorização de uso de imagem.</p>
+ </div></section>
+
+ <section class="mat-band"><div class="wrap"><div><h2>Venham ser Carlina</h2><p style="color:var(--navy);font-size:1.15rem;max-width:520px;margin-top:8px">Colégio Carlina é lugar de gente feliz. Conheça os cursos e fale com a secretaria.</p></div><a class="btn n" href="#ensino">Saiba como se matricular</a></div></section>
+</div>
+
+<!-- INSTITUCIONAL -->
+<div class="view" id="v-institucional">
+ <div class="ph-hero"><div class="wrap"><div class="crumb"><a href="#inicio">Início</a> / Institucional</div><h1>Institucional</h1><p>Quem somos, como nos organizamos e os documentos que orientam a escola.</p></div></div>
+ <section class="s"><div class="wrap">
+  <div class="grid3" id="inst"></div>
+  <div class="detail" id="instD"></div>
+ </div></section>
+</div>
+
+<!-- ENSINO -->
+<div class="view" id="v-ensino">
+ <div class="ph-hero"><div class="wrap"><div class="crumb"><a href="#inicio">Início</a> / Ensino</div><h1>Ensino</h1><p>A Educação Profissional e Tecnológica articula formação geral, formação técnica, trabalho, ciência, tecnologia e cultura.</p></div></div>
+ <section class="s"><div class="wrap">
+  <h2 style="font-size:1.8rem;margin-bottom:16px">Modalidades</h2><div class="grid3" id="mods"></div>
+  <h2 style="font-size:1.8rem;margin:46px 0 16px">Cursos técnicos</h2><div class="grid3" id="cursos"></div>
+  <div class="detail" id="ensD"></div>
+  <div class="note"><b>Cursos x modalidades x turnos:</b> o site não associa curso a modalidade ou turno sem confirmação da coordenação. Os campos abaixo ficam como "a confirmar" até lá.</div>
+  <h3 style="margin-top:30px">Turnos de funcionamento</h3>
+  <p style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><span class="pill mat">Matutino</span><span class="pill ves">Vespertino</span><span class="pill not">Noturno</span></p>
+ </div></section>
+</div>
+
+<!-- PEDAGOGICO -->
+<div class="view" id="v-pedagogico">
+ <div class="ph-hero"><div class="wrap"><div class="crumb"><a href="#inicio">Início</a> / Pedagógico</div><h1>Coordenação Pedagógica</h1><p>Um espaço para cada público: estudantes, professores, famílias e educação inclusiva.</p></div></div>
+ <section class="s"><div class="wrap">
+  <div class="tabs" id="pedT" role="tablist"></div><div id="pedB"></div>
+  <div class="note">Materiais de acesso restrito, como os do espaço do professor, só abrem com login institucional. No protótipo aparecem como "restrito".</div>
+ </div></section>
+</div>
+
+<!-- PROJETOS -->
+<div class="view" id="v-projetos">
+ <div class="ph-hero"><div class="wrap"><div class="crumb"><a href="#inicio">Início</a> / Projetos</div><h1>Projetos institucionais</h1><p>Ações que ligam a sala de aula à vida, ao trabalho e à comunidade.</p></div></div>
+ <section class="s"><div class="wrap">
+  <div class="filt" id="projF"></div>
+  <div class="grid3" id="projs"></div>
+  <div class="detail" id="projD"></div>
+ </div></section>
+</div>
+
+<!-- NOTICIAS -->
+<div class="view" id="v-noticias">
+ <div class="ph-hero"><div class="wrap"><div class="crumb"><a href="#inicio">Início</a> / Notícias</div><h1>Notícias e comunicados</h1><p>Em ordem cronológica decrescente, com filtros por ano, mês, modalidade, turno, projeto e categoria.</p></div></div>
+ <section class="s"><div class="wrap">
+  <div class="filt" id="nf"></div>
+  <div class="cards" id="nl"></div>
+  <div class="detail" id="nD" style="display:none"></div>
+ </div></section>
+</div>
+
+<!-- SERVICOS -->
+<div class="view" id="v-servicos">
+ <div class="ph-hero"><div class="wrap"><div class="crumb"><a href="#inicio">Início</a> / Serviços</div><h1>Central de serviços</h1><p>Os serviços digitais da escola em um só lugar.</p></div></div>
+ <section class="s"><div class="wrap">
+  <div class="sv" id="svs"></div>
+  <div class="note">Só entram links oficiais e verificados. Onde aparece "link a configurar", o endereço ainda não foi informado e nenhum link fictício foi criado.</div>
+  <h3 style="margin:30px 0 12px">Área administrativa (planejada)</h3>
+  <div class="grid2"><div class="box n"><h3>Quem publica</h3><p>Direção, vice-direção, coordenação pedagógica, secretaria e professores autorizados, cada um com sua permissão.</p></div><div class="box r"><h3>O que o painel faz</h3><p>Notícias, banners, eventos, fotos, indicadores, documentos, links e projetos, sem mexer em código. Depende de login seguro e ainda não está ativo neste protótipo.</p></div></div>
+ </div></section>
+</div>
+
+<!-- CONTATO -->
+<div class="view" id="v-contato">
+ <div class="ph-hero"><div class="wrap"><div class="crumb"><a href="#inicio">Início</a> / Contato</div><h1>Fale com o Carlina</h1><p>Secretaria, direção e coordenação à sua disposição.</p></div></div>
+ <section class="s"><div class="wrap ct">
+  <div class="ctl">
+   <div class="r"><i>💬</i><div><b>Telefone e WhatsApp</b><br>(75) 3281-6570</div></div>
+   <div class="r"><i>📍</i><div><b>Endereço</b><br><span class="tbd">a configurar</span></div></div>
+   <div class="r"><i>✉️</i><div><b>E-mail institucional</b><br><span class="tbd">a configurar</span></div></div>
+   <div class="r"><i>🕒</i><div><b>Horário de atendimento</b><br><span class="tbd">a configurar</span></div></div>
+   <div class="r"><i>📸</i><div><b>Redes oficiais</b><br>@colegiocarlina · @agenciajovemconecta · youtube.com/@CarlinaCast</div></div>
+  </div>
+  <div class="map">Aqui entra o mapa do Google com a localização da escola</div>
+ </div></section>
+</div>
+
+</main>
+
+<footer><div class="wrap">
+ <div class="fg">
+  <div><div class="logos"><div class="t"><img src="img/brasao-c.png" alt="Colégio Carlina"></div><div class="t"><img src="img/selo-ods.jpg" alt="Selo ODS Educação 2026"></div><div class="t" style="padding:8px 14px"><img src="img/governo-c.jpg" alt="Governo do Estado da Bahia, Secretaria da Educação, NTE 24"></div></div>
+   <p style="max-width:360px">Colégio Estadual Carlina Barbosa de Deus. Paulo Afonso, Bahia. Secretaria da Educação do Estado da Bahia, NTE 24.</p></div>
+  <div><h4>Navegue</h4><ul><li><a href="#institucional">Institucional</a></li><li><a href="#ensino">Ensino</a></li><li><a href="#pedagogico">Pedagógico</a></li><li><a href="#projetos">Projetos</a></li></ul></div>
+  <div><h4>Mais</h4><ul><li><a href="#noticias">Notícias</a></li><li><a href="#servicos">Serviços</a></li><li><a href="#contato">Contato</a></li><li><button class="fl" onclick="go('institucional')">Política de Privacidade</button></li><li><button class="fl" onclick="go('institucional')">Acessibilidade</button></li><li><button class="fl" onclick="go('inicio')">Mapa do site</button></li></ul></div>
+  <div><h4>Contato</h4><ul><li>(75) 3281-6570</li><li>@colegiocarlina</li><li>E-mail e endereço: a configurar</li></ul></div>
+ </div>
+ <div class="copy"><span>© 2026 Colégio Estadual Carlina Barbosa de Deus</span><span>Portal público. Dados de estudantes ficam nos sistemas oficiais.</span></div>
+</div></footer>
+
+<div id="res" role="dialog" aria-label="Resultados da pesquisa" onclick="if(event.target===this)this.classList.remove('on')"><div class="pn"><h3 id="rt" style="margin-bottom:8px"></h3><ul id="rl"></ul><button class="btn n" style="margin-top:14px" onclick="document.getElementById('res').classList.remove('on')">Fechar</button></div></div>
+<div class="tag" id="tag">Protótipo v2 com conteúdo de exemplo <button onclick="this.parentNode.remove()" aria-label="Fechar aviso">✕</button></div>
+
+<script>
+/* ===== DADOS (no projeto real viram arquivos de configuração e conteúdo) ===== */
+const CFG={
+ numeros:{ref:"Ano de referência e data de atualização: a informar",itens:[
+  {n:"≈ 702",t:"estudantes matriculados"},{n:"≈ 40",t:"professores"},{n:"?",t:"turmas",tbd:1},{n:"5",t:"cursos técnicos"},{n:"3",t:"turnos"},{n:"11",t:"projetos institucionais"}]},
+ acessos:[
+  ["📚","Google Sala de Aula"],["🎓","Portal do Estudante","SIGEduc"],["🧑‍🏫","Portal do Professor","SIGEduc"],["📅","Calendário Escolar"],["🕒","Horários de Aula"],
+  ["📝","Cronograma de Avaliações"],["🧾","Matrículas"],["🗂️","Secretaria Escolar"],["📣","Comunicados"],["📖","Biblioteca Digital"]],
+ modalidades:[
+  ["Ensino Médio Regular","Formação geral para a vida, o trabalho e a continuidade dos estudos."],
+  ["Educação Profissional e Tecnológica (EPT)","Formação técnica articulada à formação geral."],
+  ["Educação de Jovens e Adultos (EJA)","Para quem retoma os estudos. Nunca é tarde para voltar a estudar."],
+  ["PROEJA","Educação profissional integrada à Educação de Jovens e Adultos."],
+  ["PROSUB","Educação profissional subsequente."]],
+ cursos:[
+  ["Administração","Planejamento, finanças, marketing e gestão de pessoas.","Ingresso direto na UNEB com média global 8 (a confirmar para o curso)."],
+  ["Recursos Humanos","Seleção, rotinas de pessoal, clima e desenvolvimento de equipes.","Ingresso direto na UNEB com média global 8 (a confirmar)."],
+  ["Logística","Fluxo de materiais, estoques, transporte e distribuição.","Ingresso direto na UNEB com média global 8 (a confirmar)."],
+  ["Serviços Jurídicos","Rotinas de escritório jurídico, documentos e cidadania.","Sem parceria informada."],
+  ["Nutrição e Dietética","Alimentação saudável, saúde e cuidado.","Sem parceria informada."]],
+ pedagogico:{
+  "Estudante":["Calendário letivo","Horários de aula","Orientações de estudo","Cronograma de avaliações","Recuperação e recomposição das aprendizagens","Simulados","Preparação para o Enem","Orientações sobre frequência","Google Sala de Aula","Recursos educacionais digitais","Oportunidades acadêmicas e profissionais"],
+  "Professor":["Planejamento pedagógico","Planos de curso, ensino e aula","Atividades Complementares (AC)","Formação continuada","Orientações para provas","Cabeçalho padrão de avaliações","Instrumentos e rubricas","Metodologias ativas","Ensino Híbrido","Tecnologias Digitais","Educação inclusiva","Documentos curriculares","Diário Digital"],
+  "Família":["Acompanhamento da vida escolar","Frequência e aprendizagem","Reuniões de pais e responsáveis","Orientações sobre matrícula","Programas de assistência estudantil","Canais de atendimento","Perguntas frequentes"],
+  "Inclusão":["Atendimento Educacional Especializado","Recursos de acessibilidade","Orientações pedagógicas","Inclusão e equidade","Atendimento às necessidades educacionais específicas"]},
+ inst:[
+  ["História do Colégio","Fundado em 1992, em Paulo Afonso. Linha do tempo e gestões, com fonte para cada informação."],
+  ["Identidade institucional","Logomarca oficial, cores e uso das marcas."],
+  ["Missão, visão e valores","Texto oficial a informar pela gestão."],
+  ["Equipe gestora","Direção, vice-direção e coordenações."],
+  ["Coordenação Pedagógica","Acompanhamento das aprendizagens e formação."],
+  ["Corpo docente","Professores por área, com autorização de cada um."],
+  ["Secretaria Escolar","Atendimento, documentos e prazos."],
+  ["Infraestrutura e espaços educativos","Salas, laboratórios, sala de videocast e espaços de convivência."],
+  ["Colegiado Escolar","Composição e atas."],["Conselho Escolar","Composição e atas."],
+  ["Representação e liderança estudantil","Grêmio Estudantil e representantes de turma."],
+  ["Projeto Político-Pedagógico (PPP)","Documento oficial, em PDF."],["Regimento Escolar","Documento oficial, em PDF."],["Documentos institucionais","Editais, calendários e comunicados."]],
+ projetos:[
+  {id:"horta",n:"Horta Escolar Comunitária",d:"\"O Projeto Vivo\": sustentabilidade, alimentação saudável e consciência ambiental no semiárido baiano.",g:1,ods:"Sim, conforme o Selo ODS Educação 2026 (a confirmar qual dos projetos)",extra:["Área verde","Pomar","Canteiros","Viveiro","Compostagem","Minhocário","Educação ambiental"],ig:"@horta.carlina"},
+  {id:"gws",n:"Google Workspace",d:"Integração digital dos processos pedagógicos e administrativos."},
+  {id:"hib",n:"Ensino Híbrido e Cultura Digital",d:"Metodologias ativas e tecnologias digitais na sala de aula."},
+  {id:"enc",n:"Entre Saberes e Fazeres (antes ENCOTEC)",d:"Feira interdisciplinar com projetos dos cursos técnicos, exposição das alunas empreendedoras e Feira Literária."},
+  {id:"fef",n:"Feira de Empreendedorismo Feminino",d:"Exposição das alunas empreendedoras, em parceria com o SEBRAE (a confirmar)."},
+  {id:"nov",n:"Novembro Negro",d:"Ações de valorização da história e da cultura afro-brasileira."},
+  {id:"lei",n:"Projetos de leitura e literatura",d:"Feira Literária e projeto Direito e Literatura."},
+  {id:"art",n:"Projetos artísticos e culturais",d:"FACE, FECIBA, TAL, AVE, EPA, PROVE e Dança Estudantil."},
+  {id:"amb",n:"Educação ambiental e sustentabilidade",d:"Ações ligadas à horta, à compostagem e ao cuidado com o território."},
+  {id:"etn",n:"Educação para as Relações Étnico-Raciais",d:"Formação e atividades pedagógicas com a comunidade escolar."},
+  {id:"lid",n:"Liderança e protagonismo estudantil",d:"Grêmio Estudantil e Agência de Notícias Jovem Conecta."}],
+ noticias:[
+  {t:"3º lugar no AVE 2026: arte de estudante do Carlina é premiada",c:"Premiações e reconhecimentos",y:2026,m:12,mod:"Educação Profissional",tur:"",p:"art",cv:"a",r:"Guilherme França, do 2º ano A do curso técnico em Administração, conquistou o 3º lugar no AVE com a obra \"Aracna\"."},
+  {t:"Aula da Saudade celebra o fim de ciclo das turmas concluintes",c:"Eventos",y:2026,m:12,mod:"PROEJA",tur:"",p:"",cv:"b",r:"Discursos no púlpito e homenagens a professores, turmas e colegas marcaram o encontro."},
+  {t:"Horta escolar do Carlina é destaque no FECIBA",c:"Educação Ambiental",y:2026,m:12,mod:"",tur:"",p:"horta",cv:"g",r:"O projeto da horta esteve na exposição do Encontro Estudantil."},
+  {t:"Agência Jovem Conecta cobre o Encontro Territorial",c:"Produções estudantis",y:2026,m:12,mod:"",tur:"",p:"lid",cv:"c",r:"Foto, vídeo e texto feitos pelos estudantes da agência."},
+  {t:"Carlina recebe o Selo ODS Educação 2026",c:"Premiações e reconhecimentos",y:2026,m:11,mod:"",tur:"",p:"amb",cv:"a",r:"Dois projetos aprovados levaram o selo para a escola."},
+  {t:"Entre Saberes e Fazeres reúne os cursos técnicos",c:"Educação Profissional",y:2026,m:11,mod:"Educação Profissional",tur:"",p:"enc",cv:"b",r:"Feira interdisciplinar com projetos dos cursos técnicos e Feira Literária."}],
+ categorias:["Comunicados oficiais","Eventos","Avaliações","Matrículas","Projetos","Formação de professores","Oportunidades","Produções estudantis","Premiações e reconhecimentos","Educação Profissional","Educação Ambiental"],
+ agenda:[
+  {d:"2026-12-16",t:"Conselho de classe (exemplo)",s:"mat"},{d:"2026-12-18",t:"Entrega de resultados (exemplo)",s:"ves"},{d:"2026-12-21",t:"Reunião de pais e responsáveis (exemplo)",s:"not"}],
+ servicos:[
+  ["SIGEduc"],["Google Sala de Aula"],["Google Drive"],["Google Agenda"],["Plurall"],["Matrícula on-line"],["Solicitação de documentos"],["Declaração de escolaridade"],["Histórico escolar"],["Programas de assistência estudantil"],["Pé-de-Meia"],["Bolsa Presença"],["Biblioteca Digital"],["Atendimento da Secretaria Escolar"]],
+ galeria:["Eventos","Projetos","2026"]
+};
+const $=s=>document.querySelector(s);const ES=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const MES=["","janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+/* ===== Navegação ===== */
+const views=['inicio','institucional','ensino','pedagogico','projetos','noticias','servicos','contato'];
+function go(v){location.hash=v}
+function route(){let h=location.hash.replace('#','');if(!views.includes(h))h='inicio';
+ document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+h));
+ document.querySelectorAll('nav.m a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h));
+ $('#nav').classList.remove('open');window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+function toggleNav(b){const n=$('#nav');n.classList.toggle('open');$('#srch').classList.toggle('show',n.classList.contains('open'));b.setAttribute('aria-expanded',n.classList.contains('open'))}
+let fs=0;function fz(d){fs=d===0?0:Math.max(-1,Math.min(3,fs+d));document.documentElement.style.fontSize=(100+fs*10)+'%'}
+/* ===== Banner ===== */
+let bi=0;const bt=$('#bt'),slides=bt.children.length;
+$('#dots').innerHTML=[...Array(slides)].map((_,i)=>`<button class="dot${i?'':' on'}" aria-label="Ir ao destaque ${i+1}" onclick="bnTo(${i})"></button>`).join('');
+function bnTo(i){bi=(i+slides)%slides;bt.scrollTo({left:bt.clientWidth*bi,behavior:'smooth'});dots()}
+function bn(d){bnTo(bi+d)}
+function dots(){document.querySelectorAll('.dot').forEach((x,i)=>x.classList.toggle('on',i===bi))}
+bt.addEventListener('scroll',()=>{const i=Math.round(bt.scrollLeft/bt.clientWidth);if(i!==bi){bi=i;dots()}});
+document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('.bn')){if(e.key==='ArrowLeft')bn(-1);if(e.key==='ArrowRight')bn(1)}});
+/* ===== Início ===== */
+$('#quick').innerHTML=CFG.acessos.map(a=>`<a href="#servicos"><i>${a[0]}</i>${a[1]}<small>${a[2]||'link a configurar'}</small></a>`).join('');
+$('#nums').innerHTML=CFG.numeros.itens.map(x=>`<div><b>${x.n}</b><span>${x.t}${x.tbd?' <span class="tbd">a informar</span>':''}</span></div>`).join('');
+$('#numref').textContent=CFG.numeros.ref+". Valores aproximados informados pela gestão.";
+const cardNews=n=>`<button class="card" onclick="openNews(${CFG.noticias.indexOf(n)})"><div class="cov ${n.cv}"><span class="cat">${n.c}</span></div><div class="b"><h3>${n.t}</h3><p>${n.r}</p><time>${MES[n.m]} de ${n.y}</time><span class="sm">Saiba mais →</span></div></button>`;
+$('#homeNews').innerHTML=CFG.noticias.slice(0,3).map(cardNews).join('');
+$('#homeProj').innerHTML=[CFG.projetos[0],CFG.projetos[3],CFG.projetos[10]].map(p=>`<button class="card" onclick="showProj('${p.id}');go('projetos')"><div class="cov ${p.g?'g':'a'}"><span class="cat">Projeto</span></div><div class="b"><h3>${p.n}</h3><p>${p.d}</p><span class="sm">Ver projeto →</span></div></button>`).join('');
+/* galeria */
+let gf="Todas";function gal(){$('#galf').innerHTML=["Todas",...CFG.galeria].map(x=>`<button class="${x===gf?'on':''}" onclick="gf='${x}';gal()">${x}</button>`).join('');
+ const items=[["Eventos","Aula da Saudade"],["Projetos","Horta escolar"],["Eventos","Encontro Estudantil"],["2026","Selo ODS"],["Projetos","Entre Saberes e Fazeres"],["Eventos","Natal Energia"],["2026","Mostra Técnica"],["Projetos","Jovem Conecta"]];
+ $('#gal').innerHTML=items.filter(i=>gf==="Todas"||i[0]===gf).map(i=>`<div role="img" aria-label="Espaço de foto: ${i[1]}">${i[1]}</div>`).join('')}
+gal();
+/* calendário */
+let cy=2026,cm=11,csel=null;
+function cal(){const first=new Date(cy,cm,1).getDay(),days=new Date(cy,cm+1,0).getDate();
+ const evs=CFG.agenda.filter(e=>{const d=new Date(e.d+"T12:00");return d.getFullYear()===cy&&d.getMonth()===cm});
+ let h=`<div class="cal-h"><button aria-label="Mês anterior" onclick="cmv(-1)">‹</button><b style="font-family:Poppins;color:var(--navy)">${MES[cm+1][0].toUpperCase()+MES[cm+1].slice(1)} de ${cy}</b><button aria-label="Próximo mês" onclick="cmv(1)">›</button></div><div class="cal-g">`+["D","S","T","Q","Q","S","S"].map(d=>`<div class="w">${d}</div>`).join('');
+ for(let i=0;i<first;i++)h+='<button class="e" tabindex="-1" aria-hidden="true"></button>';
+ for(let d=1;d<=days;d++){const k=`${cy}-${String(cm+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;const has=evs.some(e=>e.d===k);h+=`<button class="${has?'ev':''}${csel===k?' sel':''}" onclick="csel='${k}';cal()" aria-label="${d} de ${MES[cm+1]}${has?', com evento':''}">${d}</button>`}
+ $('#cal').innerHTML=h+'</div>';
+ const list=csel?CFG.agenda.filter(e=>e.d===csel):evs;
+ $('#evl').innerHTML=list.length?list.map(e=>`<div class="evi" style="border-left-color:var(--${e.s==='mat'?'mat':e.s==='ves'?'ves':'not'})"><b>${e.t}</b><small>${e.d.split('-').reverse().join('/')} · <span class="pill ${e.s}">${e.s==='mat'?'Matutino':e.s==='ves'?'Vespertino':'Noturno'}</span></small></div>`).join(''):'<div class="empty">Nenhum evento neste dia.</div>'}
+function cmv(d){cm+=d;if(cm<0){cm=11;cy--}if(cm>11){cm=0;cy++}csel=null;cal()}cal();
+/* institucional */
+$('#inst').innerHTML=CFG.inst.map((x,i)=>`<div class="box ${['','r','b','n'][i%4]}"><h3>${x[0]}</h3><p>${x[1]}</p><button class="lk" onclick="instD(${i})">Abrir</button></div>`).join('');
+function instD(i){const x=CFG.inst[i];let extra='<p class="note">Conteúdo oficial a informar pela gestão. Nenhum dado foi inventado.</p>';
+ if(i===0)extra=`<p>Fundado em 1992, o Colégio Estadual Carlina Barbosa de Deus tem 34 anos de história em Paulo Afonso.</p><p class="note">Linha do tempo e gestões anteriores: <span class="tbd">a levantar com a direção, com fonte</span></p>`;
+ if(i===3)extra=`<dl class="dl"><div><dt>Direção</dt><dd>Ana Paula Canário</dd></div><div><dt>Vice-direção</dt><dd>Valéria Cristina</dd></div><div><dt>Equipe gestora</dt><dd>Jamile Coelho <span class="tbd">função a confirmar</span></dd></div><div><dt>Coordenação pedagógica</dt><dd>Marcelo Lima, Lucineide Teixeira Lima da Silva <span class="tbd">confirmar funções</span></dd></div></dl>`;
+ if(i===2)extra='<p class="note">Missão, visão e valores: texto oficial <span class="tbd">a informar</span>. O texto "Educação pública, conhecimento e transformação social" é só proposta de comunicação.</p>';
+ const d=$('#instD');d.innerHTML=`<h3>${x[0]}</h3><p style="color:var(--mut)">${x[1]}</p>${extra}`;d.scrollIntoView({behavior:'smooth',block:'nearest'})}
+instD(0);
+/* ensino */
+$('#mods').innerHTML=CFG.modalidades.map((m,i)=>`<div class="box ${['','r','b','n','g'][i%5]}"><h3>${m[0]}</h3><p>${m[1]}</p></div>`).join('');
+$('#cursos').innerHTML=CFG.cursos.map((c,i)=>`<div class="box ${['','r','b','n','g'][i%5]}"><h3>${c[0]}</h3><p>${c[1]}</p><button class="lk" onclick="curso(${i})">Ver curso</button></div>`).join('');
+function curso(i){const c=CFG.cursos[i],tbd='<span class="tbd">a confirmar</span>';
+ const campos=["Objetivos","Público-alvo","Organização curricular","Duração","Turnos disponíveis","Perfil profissional de conclusão","Possibilidades de atuação","Matriz curricular","Plano Pedagógico de Curso (PPC)","Informações sobre matrícula"];
+ $('#ensD').innerHTML=`<span class="eyebrow">Curso técnico</span><h3>${c[0]}</h3><p style="color:var(--mut)">${c[1]}</p><dl class="dl">${campos.map(k=>`<div><dt>${k}</dt><dd>${tbd}</dd></div>`).join('')}<div><dt>Parceria com a UNEB</dt><dd>${c[2]}</dd></div></dl>`;
+ $('#ensD').scrollIntoView({behavior:'smooth',block:'nearest'})}
+curso(0);
+/* pedagógico */
+let pt="Estudante";function ped(){const k=Object.keys(CFG.pedagogico);
+ $('#pedT').innerHTML=k.map(x=>`<button role="tab" aria-selected="${x===pt}" class="${x===pt?'on':''}" onclick="pt='${x}';ped()">${x==='Inclusão'?'Educação inclusiva':'Espaço '+(x==='Família'?'da família':x==='Professor'?'do professor':'do estudante')}</button>`).join('');
+ $('#pedB').innerHTML=`<div class="grid3">${CFG.pedagogico[pt].map(x=>`<div class="svc"><i>${pt==='Professor'?'🔒':'📄'}</i><div><b>${x}</b><small>${pt==='Professor'?'restrito, com login':'conteúdo a publicar'}</small></div></div>`).join('')}</div>`}
+ped();
+/* projetos */
+let pf="Todos",pid=null;function projs(){
+ $('#projF').innerHTML=["Todos","Meio ambiente","Cultura e arte","Educação profissional","Protagonismo"].map(x=>`<button class="${x===pf?'on':''}" onclick="pf='${x}';projs()">${x}</button>`).join('');
+ const map={"Meio ambiente":["horta","amb"],"Cultura e arte":["art","lei","nov","etn"],"Educação profissional":["enc","fef","gws","hib"],"Protagonismo":["lid"]};
+ const l=CFG.projetos.filter(p=>pf==="Todos"||map[pf].includes(p.id));
+ $('#projs').innerHTML=l.map(p=>`<button class="card" onclick="showProj('${p.id}')"><div class="cov ${p.g?'g':'a'}"><span class="cat">${p.g?'Horta':'Projeto'}</span></div><div class="b"><h3>${p.n}</h3><p>${p.d}</p><span class="sm">Abrir página →</span></div></button>`).join('')}
+function showProj(id){pid=id;const p=CFG.projetos.find(x=>x.id===id),t='<span class="tbd">a preencher</span>';
+ const f=["Objetivos","Justificativa","Público participante","Responsáveis","Metodologia","Cronograma","Registro das ações","Resultados e indicadores","Documentos e materiais","Parceiros institucionais"];
+ const D=$('#projD');D.className='detail'+(p.g?' g':'');
+ D.innerHTML=`<span class="eyebrow" ${p.g?'style="color:var(--green)"':''}>Projeto institucional</span><h3 ${p.g?'style="color:#12502d"':''}>${p.n}</h3><p style="color:var(--mut)">${p.d}</p>${p.extra?`<p style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">${p.extra.map(e=>`<span class="pill" style="background:#d9f0e2;color:#12502d">${e}</span>`).join('')}</p>`:''}<dl class="dl">${f.map(k=>`<div><dt>${k}</dt><dd>${t}</dd></div>`).join('')}<div><dt>Relação com os ODS</dt><dd>${p.ods||t}</dd></div><div><dt>Galeria</dt><dd>${p.ig?'Instagram do projeto: '+p.ig:t}</dd></div></dl>`;
+ D.scrollIntoView({behavior:'smooth',block:'nearest'})}
+projs();showProj('horta');
+/* notícias */
+const F={y:"",m:"",mod:"",tur:"",p:"",c:""};
+function nf(){const opt=(arr,k,lab)=>`<select aria-label="${lab}" onchange="F.${k}=this.value;nl()"><option value="">${lab}</option>${arr.map(a=>`<option value="${a[0]}"${String(F[k])===String(a[0])?' selected':''}>${a[1]}</option>`).join('')}</select>`;
+ $('#nf').innerHTML=opt([[2026,2026]],'y','Ano letivo')+opt(MES.slice(1).map((x,i)=>[i+1,x]),'m','Mês')+opt(CFG.modalidades.map(m=>[m[0],m[0]]),'mod','Modalidade')+opt([["Matutino","Matutino"],["Vespertino","Vespertino"],["Noturno","Noturno"]],'tur','Turno')+opt(CFG.projetos.map(p=>[p.id,p.n]),'p','Projeto')+opt(CFG.categorias.map(c=>[c,c]),'c','Categoria')}
+function nl(){const l=CFG.noticias.filter(n=>(!F.y||n.y==F.y)&&(!F.m||n.m==F.m)&&(!F.mod||n.mod===F.mod)&&(!F.tur||n.tur===F.tur)&&(!F.p||n.p===F.p)&&(!F.c||n.c===F.c)).sort((a,b)=>b.y*100+b.m-(a.y*100+a.m));
+ $('#nl').innerHTML=l.length?l.map(cardNews).join(''):'<div class="empty" style="grid-column:1/-1">Nenhuma notícia com esses filtros ainda. Notícias sem turno informado não aparecem no filtro por turno.</div>'}
+function openNews(i){go('noticias');const n=CFG.noticias[i],d=$('#nD');d.style.display='block';d.innerHTML=`<span class="eyebrow">${n.c} · ${MES[n.m]} de ${n.y}</span><h3>${n.t}</h3><p style="color:var(--mut);margin-top:8px">${n.r}</p><p class="note">Modelo de matéria: no site real entram capa com texto alternativo, texto completo, galeria com autorização de imagem e créditos.</p><button class="btn n" onclick="$('#nD').style.display='none'">Fechar</button>`;setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'center'}),80)}
+nf();nl();
+/* serviços */
+$('#svs').innerHTML=CFG.servicos.map((s,i)=>`<div class="svc"><i>${["🧭","📚","🗃️","📆","🎒","🧾","📨","🏫","📜","🤝","💰","🪪","📖","🗂️"][i]}</i><div><b>${s[0]}</b><small>link a configurar</small></div></div>`).join('');
+/* busca */
+function doSearch(){const q=$('#q').value.trim().toLowerCase();if(!q)return;
+ const pool=[...CFG.noticias.map((n,i)=>({t:n.t,s:'Notícia · '+n.c,a:()=>openNews(i)})),...CFG.projetos.map(p=>({t:p.n,s:'Projeto',a:()=>{showProj(p.id);go('projetos')}})),...CFG.cursos.map((c,i)=>({t:c[0],s:'Curso técnico',a:()=>{go('ensino');curso(i)}})),...CFG.servicos.map(s=>({t:s[0],s:'Serviço',a:()=>go('servicos')})),...CFG.inst.map((x,i)=>({t:x[0],s:'Institucional',a:()=>{go('institucional');instD(i)}}))];
+ const r=pool.filter(x=>x.t.toLowerCase().includes(q));window._r=r;
+ $('#rt').textContent=r.length+' resultado(s) para "'+q+'"';
+ $('#rl').innerHTML=r.map((x,i)=>`<li><button onclick="document.getElementById('res').classList.remove('on');_r[${i}].a()"><b>${ES(x.t)}</b><small>${x.s}</small></button></li>`).join('')||'<li>Nada encontrado.</li>';
+ $('#res').classList.add('on')}
+route();
+</script>
+</body>
+</html>
