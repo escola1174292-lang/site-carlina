@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Colégio Carlina</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0b2a63">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Carlina">
+<style>
+:root{--navy:#0b2a63;--blue:#1f5fbf;--yellow:#f7b500;--red:#e3202b}
+*{box-sizing:border-box;margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#eef2fa;color:#0b2a63;min-height:100vh;display:flex;flex-direction:column}
+header{background:linear-gradient(160deg,#0b2a63,#1f5fbf);color:#fff;text-align:center;padding:calc(22px + env(safe-area-inset-top)) 18px 30px;border-bottom:5px solid var(--red);border-radius:0 0 28px 28px}
+header img{width:104px;height:104px;border-radius:50%;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+header h1{font-size:1.15rem;margin-top:12px;line-height:1.25}
+header p{font-size:.85rem;opacity:.9;margin-top:4px}
+main{flex:1;padding:20px 16px;max-width:560px;width:100%;margin:0 auto}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tile{background:#fff;border-radius:20px;padding:20px 12px;text-align:center;text-decoration:none;color:var(--navy);box-shadow:0 4px 0 rgba(11,42,99,.12);border:0;font:inherit;cursor:pointer;display:block}
+.tile:active{transform:translateY(2px)}
+.tile .i{font-size:2rem;display:block;margin-bottom:8px}
+.tile b{display:block;font-size:.98rem}.tile small{display:block;font-size:.74rem;opacity:.7;margin-top:3px}
+.tile.red{background:var(--red);color:#fff}.tile.yel{background:var(--yellow)}
+.wide{grid-column:1/-1}
+h2{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;margin:22px 4px 10px;opacity:.7}
+.box{background:#fff;border-radius:20px;padding:16px;font-size:.9rem;line-height:1.45}
+.box select,.box button{width:100%;font:inherit;padding:11px;border-radius:12px;border:2px solid #cfd8ec;margin-top:8px;background:#fff;color:var(--navy)}
+.box button{background:var(--navy);color:#fff;border:0;font-weight:700}
+.box button[disabled]{opacity:.5}
+.note{font-size:.76rem;opacity:.75;margin-top:8px}
+footer{padding:18px 16px calc(20px + env(safe-area-inset-bottom));text-align:center;font-size:.72rem}
+footer img{max-width:230px;width:60%;background:#fff;border-radius:12px;padding:8px;margin-bottom:8px}
+#inst{display:none;margin-top:14px}
+</style></head><body>
+<header><img src="brasao.png" alt="Brasão do Colégio Carlina"><h1>Colégio Estadual<br>Carlina Barbosa de Deus</h1><p>Entre saberes e fazeres, construímos futuros.</p></header>
+<main>
+<div class="grid">
+<a class="tile" href="https://sigeduc.educacao.ba.gov.br" target="_blank" rel="noopener"><span class="i">📊</span><b>Notas</b><small>Portal do Estudante</small></a>
+<a class="tile" href="https://sigeduc.educacao.ba.gov.br" target="_blank" rel="noopener"><span class="i">✅</span><b>Frequência</b><small>Portal do Estudante</small></a>
+<a class="tile" href="https://classroom.google.com" target="_blank" rel="noopener"><span class="i">📚</span><b>Sala de Aula</b><small>Google</small></a>
+<button class="tile" id="bHorario"><span class="i">🕒</span><b>Horário de aula</b><small>da sua turma</small></button>
+<a class="tile red wide" href="https://www.colegiocarlina.com.br" target="_blank" rel="noopener"><span class="i">🌐</span><b>Acesse o nosso site</b><small>www.colegiocarlina.com.br</small></a>
+<a class="tile yel" href="https://www.instagram.com/colegiocarlina/" target="_blank" rel="noopener"><span class="i">📸</span><b>Instagram</b><small>@colegiocarlina</small></a>
+<a class="tile yel" href="https://wa.me/557532816570" target="_blank" rel="noopener"><span class="i">💬</span><b>Secretaria</b><small>WhatsApp</small></a>
+</div>
+<h2>Avisos da minha turma</h2>
+<div class="box">
+<label for="turma">Escolha a sua turma para receber os avisos:</label>
+<select id="turma"><option value="">Selecione</option></select>
+<button id="bAv" disabled>Ativar avisos (em breve)</button>
+<p class="note">Não pedimos nome, CPF nem matrícula. Só a turma. As notificações serão ativadas em breve.</p>
+</div>
+<button class="tile wide" id="inst"><span class="i">📲</span><b>Instalar o app no celular</b></button>
+</main>
+<footer><img src="governo.jpg" alt="Governo do Estado da Bahia, Secretaria da Educação"><br>Rede Estadual de Educação da Bahia · Educa Mais Bahia</footer>
+<script>
+const T=[];["1º ano","2º ano","3º ano"].forEach(a=>["Ensino Médio Regular","Técnico em Administração","Técnico em Recursos Humanos","Técnico em Logística"].forEach(c=>T.push(a+" · "+c)));
+const s=document.getElementById('turma');T.forEach(t=>s.add(new Option(t,t)));
+try{const v=localStorage.getItem('turma');if(v)s.value=v}catch(e){}
+s.onchange=()=>{try{localStorage.setItem('turma',s.value)}catch(e){}};
+document.getElementById('bHorario').onclick=()=>alert('O horário de aula de cada turma será publicado aqui em breve.');
+let ev;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;document.getElementById('inst').style.display='block'});
+document.getElementById('inst').onclick=()=>ev&&ev.prompt();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>
