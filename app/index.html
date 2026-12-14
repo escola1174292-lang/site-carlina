@@ -58,7 +58,7 @@ nav a,nav button{background:none;border:0;color:#fff;font:inherit;text-decoratio
 </div>
 <div class="dots" id="dots"><i class="on"></i><i></i><i></i></div>
 <div class="g"><a class="t" href="https://sigeduc.educacao.ba.gov.br" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10a2 2 0 012 2v14a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span>Notas</span></a><a class="t" href="https://sigeduc.educacao.ba.gov.br" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 11l2 2 4-4"/></svg><span>Frequência</span></a><button class="t" data-a="horario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Horário</span></button><button class="t" data-a="avisos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3l6 4V6L7 10H4z"/><path d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/></svg><span>Comunicados</span></button><a class="t" href="https://classroom.google.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v11H3z"/><path d="M8 20h8M12 16v4"/></svg><span>Sala de Aula</span></a><button class="t" data-a="matricula"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg><span>Matrícula</span></button><button class="t" data-a="calendario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Calendário</span></button><a class="t" href="https://www.jovemconecta.com.br" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>Notícias</span></a><button class="t" data-a="cast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3M9 21h6"/></svg><span>CarlinaCast</span></button><a class="t" href="https://wa.me/557532816570" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 01-11.8 7L4 20l1.2-4.6A8 8 0 1121 12z"/></svg><span>Secretaria</span></a><a class="t" href="https://www.instagram.com/colegiocarlina/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".8"/></svg><span>Instagram</span></a><a class="t" href="https://www.colegiocarlina.com.br" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>Nosso site</span></a></div>
-<div class="card" id="c-avisos"><h2>Avisos da minha turma</h2><label for="turma">Escolha a sua turma:</label><select id="turma"><option value="">Selecione</option></select><button class="b" disabled>Ativar avisos (em breve)</button><p class="note">Não pedimos nome, CPF nem matrícula. Só a turma. As notificações serão ativadas em breve.</p></div>
+<div class="card" id="c-avisos"><h2>Avisos da minha turma</h2><label for="turma">Escolha a sua turma:</label><select id="turma"><option value="">Selecione</option></select><button class="b" id="bAv">Ativar avisos</button><p class="note" id="stAv">Não pedimos nome, CPF nem matrícula. Só a turma.</p></div>
 <div class="card" id="c-info"><h2 id="ci-t"></h2><p id="ci-p"></p></div>
 <button class="t" id="inst" style="width:100%;margin-top:14px"><span>Instalar o app no celular</span></button>
 <div class="gov"><img src="governo.jpg" alt="Governo do Estado da Bahia, Secretaria da Educação"><br>Rede Estadual de Educação da Bahia · Educa Mais Bahia</div>
@@ -77,4 +77,35 @@ const sl=[...document.querySelectorAll('.sl')],dt=[...document.querySelectorAll(
 setInterval(()=>{sl[n].classList.remove('on');dt[n].classList.remove('on');n=(n+1)%sl.length;sl[n].classList.add('on');dt[n].classList.add('on')},4500);
 let ev;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;const i=document.getElementById('inst');i.style.display='flex';i.onclick=()=>ev.prompt()});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
-</script></body></html>
+</script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getMessaging,getToken,onMessage} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js";
+import {getFirestore,doc,setDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const cfg={apiKey:"AIzaSyDpGvYjJDEE30k9ZqRSwDLkLE9-W-OKBBA",authDomain:"colegio-carlina-app.firebaseapp.com",projectId:"colegio-carlina-app",storageBucket:"colegio-carlina-app.firebasestorage.app",messagingSenderId:"380283835642",appId:"1:380283835642:web:4fb8cf2ea28d6eeb5ae543"};
+const VAPID="BAQV_3LMWnnCs_lnqINYXaClF6iNTMYL4zDdrqzAxwmObGx7j4nKdlbdLcwUMJsre_uaefp_8AhjdL4KmwPDh3Y";
+const st=document.getElementById('stAv'),btn=document.getElementById('bAv'),sel=document.getElementById('turma');
+const say=t=>{st.textContent=t};
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent),standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+try{if(localStorage.getItem('avisosOn')==='1'){say('Avisos ativos para: '+(localStorage.getItem('turma')||'sua turma')+'.');btn.textContent='Atualizar turma'}}catch(e){}
+btn.onclick=async()=>{
+ if(!sel.value){say('Escolha primeiro a sua turma.');return}
+ if(ios&&!standalone){say('No iPhone, primeiro toque em Compartilhar e em "Adicionar à Tela de Início". Depois abra o app por lá e ative os avisos.');return}
+ if(!('Notification' in window)||!('serviceWorker' in navigator)){say('Este aparelho não aceita avisos pelo navegador.');return}
+ btn.disabled=true;say('Ativando...');
+ try{
+  const p=await Notification.requestPermission();
+  if(p!=='granted'){say('Você não permitiu notificações. Libere nas configurações do navegador para receber os avisos.');btn.disabled=false;return}
+  const reg=await navigator.serviceWorker.ready;
+  const app=initializeApp(cfg),msg=getMessaging(app);
+  const token=await getToken(msg,{vapidKey:VAPID,serviceWorkerRegistration:reg});
+  if(!token)throw new Error('sem token');
+  await setDoc(doc(getFirestore(app),'devices',token),{token,turma:sel.value,updatedAt:serverTimestamp()});
+  try{localStorage.setItem('turma',sel.value);localStorage.setItem('avisosOn','1')}catch(e){}
+  onMessage(msg,m=>{const n=m.notification||{};new Notification(n.title||'Colégio Carlina',{body:n.body||'',icon:'icon-192.png'})});
+  say('Pronto! Avisos ativos para: '+sel.value+'.');btn.textContent='Atualizar turma';
+ }catch(e){console.error(e);say('Não foi possível ativar agora. Tente novamente em instantes.')}
+ btn.disabled=false;
+};
+</script>
+</body></html>
