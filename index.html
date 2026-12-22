@@ -315,15 +315,10 @@ body.hc .sec3{background:#000!important}
 <body>
 <a class="skip" href="#main">Ir para o conteúdo</a>
 
-<div class="top"><div class="wrap">
- <div class="l">Secretaria da Educação do Estado da Bahia · NTE 24 · Paulo Afonso</div>
- <div class="acs" role="group" aria-label="Recursos de acessibilidade"><button onclick="fz(-1)" aria-label="Diminuir fonte">A−</button><button onclick="fz(0)" aria-label="Fonte normal">A</button><button onclick="fz(1)" aria-label="Aumentar fonte">A+</button><button onclick="document.body.classList.toggle('hc')" aria-label="Alto contraste">Alto contraste</button></div>
-</div></div>
-
 <header class="h"><div class="wrap">
  <a class="brand" href="#inicio" aria-label="Colégio Carlina, página inicial"><img src="img/brasao-c.png" alt="Brasão do Colégio Carlina"><div><b>Colégio Estadual Carlina Barbosa de Deus</b><span>Rede Estadual de Educação da Bahia · SEC/BA</span></div></a>
  <nav class="m" id="nav" aria-label="Menu principal"><ul>
-  <li><a href="#inicio">INÍCIO</a></li><li><a href="#institucional">INSTITUCIONAL</a></li><li><a href="#ensino">ENSINO</a></li><li><a href="#pedagogico">PEDAGÓGICO</a></li><li><a href="#projetos">PROJETOS</a></li><li><a href="#noticias">NOTÍCIAS</a></li><li><a href="#servicos">SERVIÇOS</a></li><li><a href="#contato">CONTATO</a></li>
+  <li><a href="#inicio">INÍCIO</a></li><li><a href="#institucional">INSTITUCIONAL</a></li><li><a href="#ensino">ENSINO</a></li><li><a href="#pedagogico">PEDAGÓGICO</a></li><li><a href="#noticias">NOTÍCIAS</a></li><li><a href="#contato">CONTATO</a></li>
  </ul></nav>
  <form class="srch" id="srch" role="search" onsubmit="event.preventDefault();doSearch()"><input id="q" type="search" placeholder="Pesquisar" aria-label="Pesquisar no site"><button aria-label="Buscar">🔍</button></form>
  <button class="burger" aria-label="Abrir menu" aria-expanded="false" onclick="toggleNav(this)">☰</button>
@@ -470,8 +465,8 @@ body.hc .sec3{background:#000!important}
 
 <footer><div class="wrap">
  <div class="fg">
-  <div><h4>Navegue</h4><ul><li><a href="#institucional">Institucional</a></li><li><a href="#ensino">Ensino</a></li><li><a href="#pedagogico">Pedagógico</a></li><li><a href="#projetos">Projetos</a></li></ul></div>
-  <div><h4>Mais</h4><ul><li><a href="#noticias">Notícias</a></li><li><a href="#servicos">Serviços</a></li><li><a href="#contato">Contato</a></li><li><button class="fl" onclick="go('institucional')">Política de Privacidade</button></li><li><button class="fl" onclick="go('institucional')">Acessibilidade</button></li><li><button class="fl" onclick="go('inicio')">Mapa do site</button></li></ul></div>
+  <div><h4>Navegue</h4><ul><li><a href="#institucional">Institucional</a></li><li><a href="#ensino">Ensino</a></li><li><a href="#pedagogico">Pedagógico</a></li></ul></div>
+  <div><h4>Mais</h4><ul><li><a href="#noticias">Notícias</a></li><li><a href="#contato">Contato</a></li><li><button class="fl" onclick="go('institucional')">Política de Privacidade</button></li><li><button class="fl" onclick="go('institucional')">Acessibilidade</button></li></ul></div>
   <div><h4>Contato</h4><ul><li><a href="https://wa.me/557532816570" target="_blank" rel="noopener">(75) 3281-6570</a><br><small>Telefone e WhatsApp</small></li><li><a href="https://www.instagram.com/colegiocarlina/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="vertical-align:-3px;margin-right:6px" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@colegiocarlina</a></li></ul></div>
  </div>
  <div class="fi"><b>Colégio Estadual Carlina Barbosa de Deus</b><br>Rede Estadual de Educação da Bahia, Secretaria da Educação, NTE 24<br>Caixa Escolar Dr. Anilton Bastos Pereira, CNPJ 01.987.161/0001-83<br>Rua da Harmonia, 700, Carlina, Paulo Afonso, Bahia, CEP 48608-490</div>
@@ -586,7 +581,7 @@ const $=s=>document.querySelector(s);const ES=s=>s.replace(/[&<>]/g,c=>({'&':'&a
 const newsSorted=l=>[...l].sort((a,b)=>(b.y*100+b.m)-(a.y*100+a.m)||(b.o||0)-(a.o||0));
 const MES=["","janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
 /* ===== Navegação ===== */
-const views=['inicio','institucional','ensino','pedagogico','projetos','noticias','servicos','contato'];
+const views=['inicio','institucional','ensino','pedagogico','noticias','contato'];
 function go(v){location.hash=v}
 function route(){let h=location.hash.replace('#','');if(!views.includes(h))h='inicio';
  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+h));
@@ -672,7 +667,7 @@ nf();nl();
 $('#svs').innerHTML=CFG.servicos.map((s,i)=>`<div class="svc"><i>${["🧭","📚","🗃️","📆","🎒","🧾","📨","🏫","📜","🤝","💰","🪪","📖","🗂️"][i]}</i><div><b>${s[0]}</b><small>link a configurar</small></div></div>`).join('');
 /* busca */
 function doSearch(){const q=$('#q').value.trim().toLowerCase();if(!q)return;
- const pool=[...CFG.noticias.map((n,i)=>({t:n.t,s:'Notícia · '+n.c,a:()=>openNews(i)})),...CFG.projetos.map(p=>({t:p.n,s:'Projeto',a:()=>{showProj(p.id);go('projetos')}})),...CFG.cursos.map((c,i)=>({t:c[0],s:'Curso técnico',a:()=>{go('ensino');curso(i)}})),...CFG.servicos.map(s=>({t:s[0],s:'Serviço',a:()=>go('servicos')})),...CFG.inst.map((x,i)=>({t:x[0],s:'Institucional',a:()=>{go('institucional');instD(i)}}))];
+ const pool=[...CFG.noticias.map((n,i)=>({t:n.t,s:'Notícia · '+n.c,a:()=>openNews(i)})),...CFG.cursos.map((c,i)=>({t:c[0],s:'Curso técnico',a:()=>{go('ensino');curso(i)}})),...CFG.inst.map((x,i)=>({t:x[0],s:'Institucional',a:()=>{go('institucional');instD(i)}}))];
  const r=pool.filter(x=>x.t.toLowerCase().includes(q));window._r=r;
  $('#rt').textContent=r.length+' resultado(s) para "'+q+'"';
  $('#rl').innerHTML=r.map((x,i)=>`<li><button onclick="document.getElementById('res').classList.remove('on');_r[${i}].a()"><b>${ES(x.t)}</b><small>${x.s}</small></button></li>`).join('')||'<li>Nada encontrado.</li>';
