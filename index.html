@@ -276,6 +276,7 @@ body.hc .sec3{background:#000!important}
 .cov.ph{background-size:cover;background-position:center;padding:0}
 .detail.art{background:#f7f7f7 url(img/bg-materia.jpg) center/700px repeat;padding:clamp(18px,4vw,44px);max-width:980px;margin-left:auto;margin-right:auto}
 .art-t{font-size:clamp(1.6rem,3.4vw,2.4rem);line-height:1.18;margin:8px 0 22px;font-weight:700;color:var(--navy)}
+.art-lead{font-size:1.15rem;line-height:1.55;color:var(--mut);margin:-6px 0 24px;font-weight:500}
 .art-img{display:block;width:100%;height:auto;border-radius:18px;margin:0 0 28px}
 .art-b{max-width:none;margin:0;font-size:1.06rem;line-height:1.75;color:var(--ink);text-align:justify;hyphens:none}
 .art-b p{margin:0 0 1.1em}
@@ -501,6 +502,20 @@ const CFG={
 <p>A aprovação dos três egressos mostra o que a escola pública é capaz de fazer. Eles saíram do Carlina, passaram pela graduação e agora chegam ao mestrado, o que reforça o compromisso do colégio com uma educação que acolhe, forma e abre caminhos.</p>
 <p>Para os estudantes que hoje estão no Carlina, essas trajetórias são uma lembrança de que o futuro se constrói com estudo, persistência e apoio. Todos os que passaram por aqui podem sonhar com os próximos passos e alcançá-los.</p>
 <p>A comunidade escolar parabeniza Sthefanny, Lucas e Thiago e deseja sucesso nesta nova etapa. O Carlina se orgulha de fazer parte da história de vocês.</p>`},
+  {t:"Colégio Carlina conquista o Selo ODS Educação 2026",c:"Premiações e reconhecimentos",y:2026,m:12,mod:"",tur:"",p:"",cv:"a",cover:"img/noticia-ods-capa.jpg",img:"img/noticia-ods-interna.jpg",alt:"Logomarca do Colégio Estadual Carlina Barbosa de Deus ao lado do Selo ODS Educação 2026.",lead:"Dois projetos, uma sala de aula digital e uma horta comunitária, levaram a escola ao reconhecimento do Instituto Selo Social.",r:"A escola recebeu o Selo ODS Educação 2026 por dois projetos: Google Classroom e horta comunitária.",body:`<p>O Colégio Estadual Carlina Barbosa de Deus tem um motivo especial para celebrar o fim de 2026. A escola recebeu o Selo ODS Educação 2026, concedido pelo Instituto Selo Social a instituições que colocam em prática, no dia a dia, os Objetivos de Desenvolvimento Sustentável da Agenda 2030 da ONU.</p>
+<p>O reconhecimento veio por meio de dois projetos, aprovados pela avaliação do selo. Um nasceu dentro da sala de aula, com o uso do Google Classroom. O outro nasceu no pátio, com a horta escolar comunitária. Em comum, os dois mostram uma escola que ensina, inova e cuida do mundo ao redor.</p>
+<h3>O que é o Selo ODS</h3>
+<p>Os Objetivos de Desenvolvimento Sustentável são metas globais que tratam de temas como educação de qualidade, alimentação saudável, sustentabilidade, redução das desigualdades e cuidado com o meio ambiente. O selo reconhece as escolas que transformam esses objetivos em ações reais, com participação de estudantes, professores e comunidade.</p>
+<h3>Tecnologia a serviço da aprendizagem</h3>
+<p>O primeiro projeto levou o Google Classroom para a rotina da sala de aula. A ferramenta aproxima professores e estudantes, organiza atividades e materiais, amplia o acesso ao conteúdo e prepara os jovens para um mundo cada vez mais digital. É a educação de qualidade acontecendo também fora do horário da aula, com mais autonomia e mais oportunidades.</p>
+<h3>Da terra nasce aprendizado: a horta comunitária</h3>
+<p>O segundo projeto saiu do papel e foi para a terra. A horta escolar comunitária começou com uma área limpa, o solo arado com ajuda da própria comunidade e as primeiras mudas de árvores frutíferas, arbustivas e ornamentais plantadas. Em breve, a escola espera ver as flores e os frutos.</p>
+<p>Pensada para o curto, o médio e o longo prazo, a horta ensina sobre sustentabilidade, alimentação saudável e consciência ambiental, e fortalece o vínculo entre a escola e quem vive ao redor dela. É uma sala de aula a céu aberto, em pleno semiárido baiano.</p>
+<h3>Trabalho em equipe</h3>
+<p>A conquista é resultado de um esforço coletivo. O professor Abdênio Paiva e o coordenador pedagógico Marcelo Lima encabeçaram os projetos, com o apoio da direção, dos professores, dos estudantes e de toda a comunidade escolar. A equipe também contou com a orientação do professor Marcos Dantas, do UniRios, e com o registro das ações pela Agência de Notícias Jovem Conecta, que ajudou a construir o acervo de imagens e conteúdos dos projetos.</p>
+<h3>Um selo que vira compromisso</h3>
+<p>Mais do que um selo, a conquista é um compromisso. O Carlina segue acreditando que a educação pública forma pessoas capazes de transformar a própria realidade, e que sustentabilidade e tecnologia fazem parte desse caminho.</p>
+<p>Como diz o lema da escola, entre saberes e fazeres, construímos futuros. O Selo ODS Educação 2026 é mais um passo dessa caminhada.</p>`},
   {t:"3º lugar no AVE 2026: arte de estudante do Carlina é premiada",c:"Premiações e reconhecimentos",y:2026,m:12,mod:"Educação Profissional",tur:"",p:"art",cv:"a",r:"Guilherme França, do 2º ano A do curso técnico em Administração, conquistou o 3º lugar no AVE com a obra \"Aracna\"."},
   {t:"Aula da Saudade celebra o fim de ciclo das turmas concluintes",c:"Eventos",y:2026,m:12,mod:"PROEJA",tur:"",p:"",cv:"b",r:"Discursos no púlpito e homenagens a professores, turmas e colegas marcaram o encontro."},
   {t:"Horta escolar do Carlina é destaque no FECIBA",c:"Educação Ambiental",y:2026,m:12,mod:"",tur:"",p:"horta",cv:"g",r:"O projeto da horta esteve na exposição do Encontro Estudantil."},
@@ -588,7 +603,7 @@ function nl(){const l=CFG.noticias.filter(n=>(!F.y||n.y==F.y)&&(!F.m||n.m==F.m)&
  $('#nl').innerHTML=l.length?l.map(cardNews).join(''):'<div class="empty" style="grid-column:1/-1">Nenhuma notícia com esses filtros ainda. Notícias sem turno informado não aparecem no filtro por turno.</div>'}
 function openNews(i){go('noticias');const n=CFG.noticias[i],d=$('#nD');
  if(n.body){$('#nf').style.display='none';$('#nl').style.display='none';d.style.display='block';d.className='detail art';
-  d.innerHTML=`<button class="btn n" onclick="closeNews()">← Voltar às notícias</button><h1 class="art-t" style="margin-top:22px">${n.t}</h1>${n.img?`<img class="art-img" src="${n.img}" alt="${n.alt||""}" width="1600" height="900">`:""}<div class="art-b">${n.body}</div><button class="btn n" onclick="closeNews()">← Voltar às notícias</button>`;
+  d.innerHTML=`<button class="btn n" onclick="closeNews()">← Voltar às notícias</button><h1 class="art-t" style="margin-top:22px">${n.t}</h1>${n.lead?`<p class="art-lead">${n.lead}</p>`:""}${n.img?`<img class="art-img" src="${n.img}" alt="${n.alt||""}" width="1600" height="900">`:""}<div class="art-b">${n.body}</div><button class="btn n" onclick="closeNews()">← Voltar às notícias</button>`;
   setTimeout(()=>window.scrollTo({top:0,behavior:'smooth'}),80);return}
  d.className='detail';d.style.display='block';d.innerHTML=`<span class="eyebrow">${n.c} · ${MES[n.m]} de ${n.y}</span><h3>${n.t}</h3><p style="color:var(--mut);margin-top:8px">${n.r}</p><p class="note">Modelo de matéria: no site real entram capa com texto alternativo, texto completo, galeria com autorização de imagem e créditos.</p><button class="btn n" onclick="closeNews()">Fechar</button>`;setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'center'}),80)}
 function closeNews(){$('#nD').style.display='none';$('#nf').style.display='';$('#nl').style.display='';window.scrollTo({top:0})}
