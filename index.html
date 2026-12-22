@@ -344,7 +344,6 @@ body.hc .sec3{background:#000!important}
   </div>
  </section>
 
- <section class="sec3" aria-label="Acessos rápidos"><div class="wrap acc"><div class="grid" id="quick"></div></div></section>
 
 
  <section class="s"><div class="wrap">
@@ -607,7 +606,6 @@ function dots(){document.querySelectorAll('.dot').forEach((x,i)=>x.classList.tog
 bt.addEventListener('scroll',()=>{const i=Math.round(bt.scrollLeft/bt.clientWidth);if(i!==bi){bi=i;dots()}});
 document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('.bn')){if(e.key==='ArrowLeft')bn(-1);if(e.key==='ArrowRight')bn(1)}});
 /* ===== Início ===== */
-$('#quick').innerHTML=CFG.acessos.map(a=>`<a href="#servicos"><i>${a[0]}</i>${a[1]}<small>${a[2]||'link a configurar'}</small></a>`).join('');
 const cardNews=n=>`<button class="card${n.cover?" nc":""}" onclick="openNews(${CFG.noticias.indexOf(n)})">${n.cover?`<div class="cov ph" style="background-image:url(${n.cover})" role="img" aria-label="${n.alt||""}"></div>`:`<div class="cov ${n.cv}"><span class="cat">${n.c}</span></div>`}<div class="b"><h3>${n.t}</h3>${n.cover?"":`<p>${n.r}</p><time>${MES[n.m]} de ${n.y}</time>`}<span class="sm">Saiba mais →</span></div></button>`;
 $('#homeNews').innerHTML=newsSorted(CFG.noticias).slice(0,3).map(cardNews).join('');
 /* institucional */
