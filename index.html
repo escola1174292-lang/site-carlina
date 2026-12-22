@@ -82,21 +82,21 @@ section.s{padding:44px 0}
 .more{font:600 .95rem Poppins;color:var(--blue);border-bottom:2px solid var(--yellow);cursor:pointer;background:none;border-top:0;border-left:0;border-right:0}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .card{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:.25s;text-align:left;cursor:pointer;font:inherit;color:inherit}
-.jc{background:linear-gradient(135deg,#5b2fc0 0%,#7143d7 55%,#8a5ae6 100%);color:#fff;padding:clamp(40px,6vw,76px) 0;position:relative;overflow:hidden}
+.jc{background:linear-gradient(135deg,#5b2fc0 0%,#7143d7 55%,#8a5ae6 100%);color:#fff;padding:clamp(28px,4vw,44px) 0;position:relative;overflow:hidden}
 .jc:before{content:"";position:absolute;right:-120px;top:-120px;width:380px;height:380px;border-radius:50%;background:rgba(255,180,0,.18)}
 .jc:after{content:"";position:absolute;left:-90px;bottom:-110px;width:260px;height:260px;border-radius:50%;background:rgba(0,204,255,.16)}
-.jc-in{position:relative;z-index:1;max-width:1320px;margin:auto;padding:0 clamp(18px,4vw,56px);display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,4vw,56px);align-items:center}
+.jc-in{position:relative;z-index:1;max-width:1320px;margin:auto;padding:0 clamp(18px,4vw,56px);display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(20px,3vw,40px);align-items:center}
 .jc .eyebrow{color:#ffd35a;display:block;text-align:left;margin:0}.jc{hyphens:none}.jc .jc-sm{text-wrap:balance}
-.jc h2{color:#fff;font-size:clamp(1.7rem,3.2vw,2.5rem);margin:6px 0 14px;line-height:1.15}
+.jc h2{color:#fff;font-size:clamp(1.5rem,2.6vw,2rem);margin:4px 0 10px;line-height:1.15}
 .jc p{color:rgba(255,255,255,.92);margin:0 0 12px}.jc .jc-sm{font-weight:600;color:#ffd35a}
-.jc-lg{display:inline-block;background:#fff;border-radius:18px;padding:12px 18px;margin-bottom:18px;box-shadow:0 10px 26px rgba(0,0,0,.18)}.jc-lg img{height:72px;width:auto;display:block}
-.jc-bt{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.jc-bt{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.jc .btn{padding:10px 20px;min-height:42px;font-size:.92rem}
 .jc .btn.y{background:#ffb400;color:#2a1a5e}.jc .btn.w{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.7)}
 .jc .btn.w:hover{background:#fff;color:#5b2fc0}
-.jc-gl{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:200px 200px 150px;gap:12px}
-.jc-gl img{width:100%;height:100%;object-fit:cover;border-radius:18px;box-shadow:0 12px 28px rgba(0,0,0,.25);display:block}
-.jc-gl .g1{grid-column:1;grid-row:1/3}.jc-gl .g2{grid-column:2;grid-row:1}.jc-gl .g3{grid-column:2;grid-row:2}.jc-gl .g4{grid-column:1/3;grid-row:3}
-@media(max-width:860px){.jc-in{grid-template-columns:1fr}.jc-gl{grid-template-rows:170px 170px 130px}}
+.jc-gl{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.jc-gl img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:14px;box-shadow:0 8px 20px rgba(0,0,0,.25);display:block}
+@media(max-width:860px){.jc-in{grid-template-columns:1fr}}
+@media(max-width:480px){.jc-gl{grid-template-columns:repeat(2,1fr)}}
+section.s.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .card.pg{cursor:default}.card.pg:hover{transform:none}
 .card.pg .lg{height:150px;display:flex;align-items:center;justify-content:center;padding:22px;background:#fff;border-bottom:1px solid var(--line)}
 .card.pg .lg img{max-height:100px;max-width:80%;object-fit:contain}
@@ -358,29 +358,27 @@ body.hc .sec3{background:#000!important}
  </div></section>
 
 
- <section class="s"><div class="wrap">
+ <section class="s alt"><div class="wrap">
   <div class="hd"><div><span class="eyebrow">Programas de incentivo ao estudante</span><h2>Estudar vale a pena</h2></div></div>
   <div class="cards" id="homeProg"></div>
  </div></section>
 
  <section class="jc" aria-labelledby="jcT"><div class="jc-in">
   <div class="jc-tx">
-   <div class="jc-lg"><img src="img/logo-jovem-conecta.png" alt="Logomarca da Agência Jovem Conecta" loading="lazy"></div>
    <span class="eyebrow">Agência de Notícias na Escola</span>
    <h2 id="jcT">Jovem Conecta, a voz estudantil do Carlina</h2>
-   <p>Aqui, quem faz a notícia são os estudantes. Eles definem a pauta, gravam, entrevistam e editam o conteúdo que mostra o dia a dia da escola. O projeto nasceu junto com a oficina de mídias digitais do Educa Mais Bahia e faz parte da rede Agência de Notícias na Escola, do Governo da Bahia, com a Secretaria da Educação e o Instituto Anísio Teixeira.</p>
-   <p class="jc-sm">A escola deixou de apenas aparecer nas notícias e passou a produzi-las.</p>
+   <p>Aqui, quem faz a notícia são os estudantes: eles definem a pauta, gravam, entrevistam e editam. O projeto nasceu junto com a oficina de mídias digitais do Educa Mais Bahia e integra a rede Agência de Notícias na Escola, do Governo da Bahia.</p>
    <div class="jc-bt">
     <a class="btn y" href="https://www.jovemconecta.com.br" target="_blank" rel="noopener">Conhecer a agência</a>
-    <a class="btn w" href="https://www.youtube.com/@CarlinaCast" target="_blank" rel="noopener">CarlinaCast no YouTube</a>
-    <a class="btn w" href="https://www.instagram.com/agenciajovemconecta/" target="_blank" rel="noopener">Instagram da agência</a>
+    <a class="btn w" href="https://www.youtube.com/@CarlinaCast" target="_blank" rel="noopener">YouTube</a>
+    <a class="btn w" href="https://www.instagram.com/agenciajovemconecta/" target="_blank" rel="noopener">Instagram</a>
    </div>
   </div>
   <div class="jc-gl">
-   <img class="g1" src="img/jc-1.jpg" alt="Estudantes gravando o videocast do Carlina no estúdio da escola" loading="lazy">
-   <img class="g2" src="img/jc-2.jpg" alt="Estudantes da agência sorrindo em uma foto de baixo para cima" loading="lazy">
-   <img class="g3" src="img/jc-3.jpg" alt="Estudantes e professores em selfie no estúdio" loading="lazy">
-   <img class="g4" src="img/jc-4.jpg" alt="Equipe da agência reunida em frente à escola" loading="lazy">
+   <img src="img/jcq-1.jpg" alt="Estudantes gravando o videocast no estúdio da escola" loading="lazy">
+   <img src="img/jcq-2.jpg" alt="Estudantes da agência sorrindo em uma foto de baixo para cima" loading="lazy">
+   <img src="img/jcq-3.jpg" alt="Estudantes da agência com professores e certificados" loading="lazy">
+   <img src="img/jcq-4.jpg" alt="Equipe da agência com professores e convidados" loading="lazy">
   </div>
  </div></section>
 
