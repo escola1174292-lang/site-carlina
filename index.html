@@ -271,6 +271,16 @@ body.hc .sec3{background:#000!important}
 .bn2 .slide .in{width:100%;display:flex;align-items:center}
 .bn2 .slide.sl-img{background:#fff}
 .bn2 .slide.sl-img img{display:block;width:100%;height:auto}
+
+/* ===== matéria completa ===== */
+.cov.ph{background-size:cover;background-position:center;padding:0}
+.detail.art{padding:clamp(18px,4vw,44px);max-width:980px;margin-left:auto;margin-right:auto}
+.art-t{font-size:clamp(1.6rem,3.4vw,2.4rem);line-height:1.18;margin:8px 0 22px;font-weight:700;color:var(--navy)}
+.art-img{display:block;width:100%;height:auto;border-radius:18px;margin:0 0 28px}
+.art-b{max-width:760px;margin:0 auto;font-size:1.06rem;line-height:1.75;color:var(--ink);text-align:justify;hyphens:none}
+.art-b p{margin:0 0 1.1em}
+.art-b h3{font-size:1.25rem;margin:1.6em 0 .6em;color:var(--navy);text-align:left}
+.detail.art .btn{margin-top:6px}.detail.art>.btn:last-child{margin-top:26px}
 </style>
 </head>
 <body>
@@ -476,6 +486,21 @@ const CFG={
   {id:"etn",n:"Educação para as Relações Étnico-Raciais",d:"Formação e atividades pedagógicas com a comunidade escolar."},
   {id:"lid",n:"Liderança e protagonismo estudantil",d:"Grêmio Estudantil e Agência de Notícias Jovem Conecta."}],
  noticias:[
+  {t:"Egressos do Colégio Carlina conquistam vaga em mestrados da UNEB e da UFS",c:"Premiações e reconhecimentos",y:2026,m:12,mod:"",tur:"",p:"",cv:"a",cover:"img/noticia-egressos-capa.jpg",img:"img/noticia-egressos-interna.jpg",alt:"Os três egressos do Carlina aprovados em mestrados: Thiago Matheus, Sthefanny Rayale e Lucas Rick, com becas de formatura.",r:"Três egressos do Carlina, formados em Pedagogia e Administração, foram aprovados em mestrados da UNEB e da UFS.",body:`<p>A comunidade do Colégio Estadual Carlina Barbosa de Deus tem motivos de sobra para comemorar. Três egressos da escola foram aprovados em programas de mestrado de universidades públicas. Sthefanny Rayale Amaral Araújo e Lucas Henrique da Silva, o Lucas Rick, foram aprovados no Programa de Pós-Graduação da Universidade do Estado da Bahia (UNEB). Thiago Matheus conquistou sua vaga na Universidade Federal de Sergipe (UFS).</p>
+<p>Os três têm algo em comum além da conquista. Todos estudaram no Carlina, e hoje levam a formação que começou nas salas de aula da escola para a pós-graduação.</p>
+<h3>Sthefanny Rayale, 1º lugar na Linha 2 do PPGESA</h3>
+<p>Egressa do Carlina e pedagoga formada pela UNEB, Sthefanny foi a primeira colocada na Linha 2 do PPGESA, Educação, Comunicação e Interculturalidade, com nota 8,41. O resultado mostra o peso de uma trajetória construída com estudo e dedicação, da educação básica pública até a pós-graduação.</p>
+<h3>Lucas Rick, aprovado em 3º lugar</h3>
+<p>Administrador formado pelo UniRios e também egresso do Carlina, Lucas foi aprovado em 3º lugar na mesma linha de pesquisa, com nota 7,64. Hoje ele é oficineiro de Mídias Digitais do Programa Educa Mais Bahia no próprio colégio, e volta à escola que o formou para contribuir com as novas gerações.</p>
+<h3>Thiago Matheus, aprovado na UFS</h3>
+<p>Thiago, administrador formado pelo UniRios e egresso do Carlina, foi aprovado no Programa de Pós-Graduação em Administração (PROPADM) da UFS, na linha Inovação e Tecnologia, em Aracaju. Ele também já fez parte da história da escola, onde atuou como professor.</p>
+<h3>Por que o mestrado importa</h3>
+<p>O mestrado é uma etapa central da vida acadêmica. Ele aprofunda o conhecimento, desenvolve a capacidade de pesquisar e de pensar criticamente, e prepara profissionais para atuar com mais qualificação no ensino, na gestão e na produção de conhecimento. É também a porta de entrada para o doutorado e para a carreira docente no ensino superior.</p>
+<p>Mais do que um título, a pós-graduação gera impacto para além de quem a conquista. A pesquisa feita nas universidades públicas ajuda a pensar soluções para a educação, a comunicação e a gestão, e muitas vezes olha para a realidade da própria região.</p>
+<h3>Uma história que inspira</h3>
+<p>A aprovação dos três egressos mostra o que a escola pública é capaz de fazer. Eles saíram do Carlina, passaram pela graduação e agora chegam ao mestrado, o que reforça o compromisso do colégio com uma educação que acolhe, forma e abre caminhos.</p>
+<p>Para os estudantes que hoje estão no Carlina, essas trajetórias são uma lembrança de que o futuro se constrói com estudo, persistência e apoio. Todos os que passaram por aqui podem sonhar com os próximos passos e alcançá-los.</p>
+<p>A comunidade escolar parabeniza Sthefanny, Lucas e Thiago e deseja sucesso nesta nova etapa. O Carlina se orgulha de fazer parte da história de vocês.</p>`},
   {t:"3º lugar no AVE 2026: arte de estudante do Carlina é premiada",c:"Premiações e reconhecimentos",y:2026,m:12,mod:"Educação Profissional",tur:"",p:"art",cv:"a",r:"Guilherme França, do 2º ano A do curso técnico em Administração, conquistou o 3º lugar no AVE com a obra \"Aracna\"."},
   {t:"Aula da Saudade celebra o fim de ciclo das turmas concluintes",c:"Eventos",y:2026,m:12,mod:"PROEJA",tur:"",p:"",cv:"b",r:"Discursos no púlpito e homenagens a professores, turmas e colegas marcaram o encontro."},
   {t:"Horta escolar do Carlina é destaque no FECIBA",c:"Educação Ambiental",y:2026,m:12,mod:"",tur:"",p:"horta",cv:"g",r:"O projeto da horta esteve na exposição do Encontro Estudantil."},
@@ -519,7 +544,7 @@ bt.addEventListener('scroll',()=>{const i=Math.round(bt.scrollLeft/bt.clientWidt
 document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('.bn')){if(e.key==='ArrowLeft')bn(-1);if(e.key==='ArrowRight')bn(1)}});
 /* ===== Início ===== */
 $('#quick').innerHTML=CFG.acessos.map(a=>`<a href="#servicos"><i>${a[0]}</i>${a[1]}<small>${a[2]||'link a configurar'}</small></a>`).join('');
-const cardNews=n=>`<button class="card" onclick="openNews(${CFG.noticias.indexOf(n)})"><div class="cov ${n.cv}"><span class="cat">${n.c}</span></div><div class="b"><h3>${n.t}</h3><p>${n.r}</p><time>${MES[n.m]} de ${n.y}</time><span class="sm">Saiba mais →</span></div></button>`;
+const cardNews=n=>`<button class="card" onclick="openNews(${CFG.noticias.indexOf(n)})">${n.cover?`<div class="cov ph" style="background-image:url(${n.cover})" role="img" aria-label="${n.alt||""}"></div>`:`<div class="cov ${n.cv}"><span class="cat">${n.c}</span></div>`}<div class="b">${n.cover?`<span class="eyebrow" style="font-size:.72rem">${n.c}</span>`:""}<h3>${n.t}</h3><p>${n.r}</p><time>${MES[n.m]} de ${n.y}</time><span class="sm">Saiba mais →</span></div></button>`;
 $('#homeNews').innerHTML=CFG.noticias.slice(0,3).map(cardNews).join('');
 $('#homeProj').innerHTML=[CFG.projetos[0],CFG.projetos[3],CFG.projetos[10]].map(p=>`<button class="card" onclick="showProj('${p.id}');go('projetos')"><div class="cov ${p.g?'g':'a'}"><span class="cat">Projeto</span></div><div class="b"><h3>${p.n}</h3><p>${p.d}</p><span class="sm">Ver projeto →</span></div></button>`).join('');
 /* institucional */
@@ -561,7 +586,12 @@ function nf(){const opt=(arr,k,lab)=>`<select aria-label="${lab}" onchange="F.${
  $('#nf').innerHTML=opt([[2026,2026]],'y','Ano letivo')+opt(MES.slice(1).map((x,i)=>[i+1,x]),'m','Mês')+opt(CFG.modalidades.map(m=>[m[0],m[0]]),'mod','Modalidade')+opt([["Matutino","Matutino"],["Vespertino","Vespertino"],["Noturno","Noturno"]],'tur','Turno')+opt(CFG.projetos.map(p=>[p.id,p.n]),'p','Projeto')+opt(CFG.categorias.map(c=>[c,c]),'c','Categoria')}
 function nl(){const l=CFG.noticias.filter(n=>(!F.y||n.y==F.y)&&(!F.m||n.m==F.m)&&(!F.mod||n.mod===F.mod)&&(!F.tur||n.tur===F.tur)&&(!F.p||n.p===F.p)&&(!F.c||n.c===F.c)).sort((a,b)=>b.y*100+b.m-(a.y*100+a.m));
  $('#nl').innerHTML=l.length?l.map(cardNews).join(''):'<div class="empty" style="grid-column:1/-1">Nenhuma notícia com esses filtros ainda. Notícias sem turno informado não aparecem no filtro por turno.</div>'}
-function openNews(i){go('noticias');const n=CFG.noticias[i],d=$('#nD');d.style.display='block';d.innerHTML=`<span class="eyebrow">${n.c} · ${MES[n.m]} de ${n.y}</span><h3>${n.t}</h3><p style="color:var(--mut);margin-top:8px">${n.r}</p><p class="note">Modelo de matéria: no site real entram capa com texto alternativo, texto completo, galeria com autorização de imagem e créditos.</p><button class="btn n" onclick="$('#nD').style.display='none'">Fechar</button>`;setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'center'}),80)}
+function openNews(i){go('noticias');const n=CFG.noticias[i],d=$('#nD');
+ if(n.body){$('#nf').style.display='none';$('#nl').style.display='none';d.style.display='block';d.className='detail art';
+  d.innerHTML=`<button class="btn n" onclick="closeNews()">← Voltar às notícias</button><span class="eyebrow" style="display:block;margin-top:18px">${n.c} · ${MES[n.m]} de ${n.y}</span><h1 class="art-t">${n.t}</h1>${n.img?`<img class="art-img" src="${n.img}" alt="${n.alt||""}" width="1600" height="900">`:""}<div class="art-b">${n.body}</div><button class="btn n" onclick="closeNews()">← Voltar às notícias</button>`;
+  setTimeout(()=>window.scrollTo({top:0,behavior:'smooth'}),80);return}
+ d.className='detail';d.style.display='block';d.innerHTML=`<span class="eyebrow">${n.c} · ${MES[n.m]} de ${n.y}</span><h3>${n.t}</h3><p style="color:var(--mut);margin-top:8px">${n.r}</p><p class="note">Modelo de matéria: no site real entram capa com texto alternativo, texto completo, galeria com autorização de imagem e créditos.</p><button class="btn n" onclick="closeNews()">Fechar</button>`;setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'center'}),80)}
+function closeNews(){$('#nD').style.display='none';$('#nf').style.display='';$('#nl').style.display='';window.scrollTo({top:0})}
 nf();nl();
 /* serviços */
 $('#svs').innerHTML=CFG.servicos.map((s,i)=>`<div class="svc"><i>${["🧭","📚","🗃️","📆","🎒","🧾","📨","🏫","📜","🤝","💰","🪪","📖","🗂️"][i]}</i><div><b>${s[0]}</b><small>link a configurar</small></div></div>`).join('');
