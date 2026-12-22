@@ -82,6 +82,12 @@ section.s{padding:76px 0}
 .more{font:600 .95rem Poppins;color:var(--blue);border-bottom:2px solid var(--yellow);cursor:pointer;background:none;border-top:0;border-left:0;border-right:0}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .card{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:.25s;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.card.pg{cursor:default}.card.pg:hover{transform:none}
+.card.pg .lg{height:150px;display:flex;align-items:center;justify-content:center;padding:22px;background:#fff;border-bottom:1px solid var(--line)}
+.card.pg .lg img{max-height:100px;max-width:80%;object-fit:contain}
+.card.pg .sm{background:none;border:0;padding:0;cursor:pointer;text-align:left;width:max-content}
+.card.pg .pt[hidden]{display:none}
+.card.pg .fo{color:var(--mut);font-size:.78rem;margin-top:auto;padding-top:8px;line-height:1.4}
 .card.nc{align-self:start}
 .card.nc .b{flex:0 0 auto}
 .card:hover{transform:translateY(-5px);box-shadow:0 22px 44px rgba(11,42,99,.13)}
@@ -337,8 +343,8 @@ body.hc .sec3{background:#000!important}
 
 
  <section class="s"><div class="wrap">
-  <div class="hd"><div><span class="eyebrow">Projetos em destaque</span><h2>Aprender fazendo</h2></div><button class="more" onclick="go('projetos')">Ver todos os projetos</button></div>
-  <div class="cards" id="homeProj"></div>
+  <div class="hd"><div><span class="eyebrow">Programas de incentivo ao estudante</span><h2>Estudar vale a pena</h2></div></div>
+  <div class="cards" id="homeProg"></div>
  </div></section>
 
  <section class="s" style="padding-top:0"><div class="wrap">
@@ -538,13 +544,7 @@ const CFG={
 <p>A conquista é resultado de um esforço coletivo. O professor Abdênio Paiva e o coordenador pedagógico Marcelo Lima encabeçaram os projetos, com o apoio da direção, dos professores, dos estudantes e de toda a comunidade escolar. A equipe também contou com a orientação do professor Marcos Dantas, do UniRios, e com o registro das ações pela Agência de Notícias Jovem Conecta, que ajudou a construir o acervo de imagens e conteúdos dos projetos.</p>
 <h3>Um selo que vira compromisso</h3>
 <p>Mais do que um selo, a conquista é um compromisso. O Carlina segue acreditando que a educação pública forma pessoas capazes de transformar a própria realidade, e que sustentabilidade e tecnologia fazem parte desse caminho.</p>
-<p>Como diz o lema da escola, entre saberes e fazeres, construímos futuros. O Selo ODS Educação 2026 é mais um passo dessa caminhada.</p>`},
-  {t:"3º lugar no AVE 2026: arte de estudante do Carlina é premiada",c:"Premiações e reconhecimentos",y:2026,m:12,mod:"Educação Profissional",tur:"",p:"art",cv:"a",r:"Guilherme França, do 2º ano A do curso técnico em Administração, conquistou o 3º lugar no AVE com a obra \"Aracna\"."},
-  {t:"Aula da Saudade celebra o fim de ciclo das turmas concluintes",c:"Eventos",y:2026,m:12,mod:"PROEJA",tur:"",p:"",cv:"b",r:"Discursos no púlpito e homenagens a professores, turmas e colegas marcaram o encontro."},
-  {t:"Horta escolar do Carlina é destaque no FECIBA",c:"Educação Ambiental",y:2026,m:12,mod:"",tur:"",p:"horta",cv:"g",r:"O projeto da horta esteve na exposição do Encontro Estudantil."},
-  {t:"Agência Jovem Conecta cobre o Encontro Territorial",c:"Produções estudantis",y:2026,m:12,mod:"",tur:"",p:"lid",cv:"c",r:"Foto, vídeo e texto feitos pelos estudantes da agência."},
-  {t:"Carlina recebe o Selo ODS Educação 2026",c:"Premiações e reconhecimentos",y:2026,m:11,mod:"",tur:"",p:"amb",cv:"a",r:"Dois projetos aprovados levaram o selo para a escola."},
-  {t:"Entre Saberes e Fazeres reúne os cursos técnicos",c:"Educação Profissional",y:2026,m:11,mod:"Educação Profissional",tur:"",p:"enc",cv:"b",r:"Feira interdisciplinar com projetos dos cursos técnicos e Feira Literária."}],
+<p>Como diz o lema da escola, entre saberes e fazeres, construímos futuros. O Selo ODS Educação 2026 é mais um passo dessa caminhada.</p>`}],
  categorias:["Comunicados oficiais","Eventos","Avaliações","Matrículas","Projetos","Formação de professores","Oportunidades","Produções estudantis","Premiações e reconhecimentos","Educação Profissional","Educação Ambiental"],
  agenda:[
   {d:"2026-12-16",t:"Conselho de classe (exemplo)",s:"mat"},{d:"2026-12-18",t:"Entrega de resultados (exemplo)",s:"ves"},{d:"2026-12-21",t:"Reunião de pais e responsáveis (exemplo)",s:"not"}],
@@ -585,7 +585,6 @@ document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('.
 $('#quick').innerHTML=CFG.acessos.map(a=>`<a href="#servicos"><i>${a[0]}</i>${a[1]}<small>${a[2]||'link a configurar'}</small></a>`).join('');
 const cardNews=n=>`<button class="card${n.cover?" nc":""}" onclick="openNews(${CFG.noticias.indexOf(n)})">${n.cover?`<div class="cov ph" style="background-image:url(${n.cover})" role="img" aria-label="${n.alt||""}"></div>`:`<div class="cov ${n.cv}"><span class="cat">${n.c}</span></div>`}<div class="b"><h3>${n.t}</h3>${n.cover?"":`<p>${n.r}</p><time>${MES[n.m]} de ${n.y}</time>`}<span class="sm">Saiba mais →</span></div></button>`;
 $('#homeNews').innerHTML=newsSorted(CFG.noticias).slice(0,3).map(cardNews).join('');
-$('#homeProj').innerHTML=[CFG.projetos[0],CFG.projetos[3],CFG.projetos[10]].map(p=>`<button class="card" onclick="showProj('${p.id}');go('projetos')"><div class="cov ${p.g?'g':'a'}"><span class="cat">Projeto</span></div><div class="b"><h3>${p.n}</h3><p>${p.d}</p><span class="sm">Ver projeto →</span></div></button>`).join('');
 /* institucional */
 $('#inst').innerHTML=CFG.inst.map((x,i)=>`<div class="box ${['','r','b','n'][i%4]}"><h3>${x[0]}</h3><p>${x[1]}</p><button class="lk" onclick="instD(${i})">Abrir</button></div>`).join('');
 function instD(i){const x=CFG.inst[i];let extra='<p class="note">Conteúdo oficial a informar pela gestão. Nenhum dado foi inventado.</p>';
@@ -595,6 +594,13 @@ function instD(i){const x=CFG.inst[i];let extra='<p class="note">Conteúdo ofici
  const d=$('#instD');d.innerHTML=`<h3>${x[0]}</h3><p style="color:var(--mut)">${x[1]}</p>${extra}`;d.scrollIntoView({behavior:'smooth',block:'nearest'})}
 instD(0);
 /* ensino */
+CFG.programas=[
+ {logo:"img/prog-pe-de-meia.png",alt:"Logomarca do Programa Pé-de-Meia",n:"Pé-de-Meia",r:"Poupança do Governo Federal que incentiva estudantes do ensino médio público a permanecer na escola e concluir os estudos.",t:"O Pé-de-Meia é um incentivo financeiro-educacional, na modalidade de poupança, para promover a permanência e a conclusão escolar de estudantes do ensino médio público inscritos no CadÚnico. A conta é aberta automaticamente, e os incentivos estão ligados à matrícula, à frequência, à conclusão do ano e à participação no Enem. Valores e datas são definidos pelo Ministério da Educação e podem mudar, por isso consulte sempre o site oficial.",f:"Ministério da Educação (MEC)",u:"www.gov.br/mec/pt-br/pe-de-meia"},
+ {logo:"img/prog-bolsa-presenca.png",alt:"Logomarca do Programa Bolsa Presença",n:"Bolsa Presença",r:"Programa do Governo da Bahia que apoia famílias de estudantes da rede estadual em situação de vulnerabilidade e estimula a frequência escolar.",t:"O Bolsa Presença foi instituído pela Lei Estadual nº 14.310/2021 e consolidado como política permanente pela Lei nº 14.396/2021. É executado pela Secretaria da Educação do Estado e atende estudantes da rede estadual cujas famílias estão inscritas no CadÚnico, com pagamento de incentivo mensal, para combater a evasão e promover a inclusão educacional. Regras e valores são divulgados pela Secretaria da Educação.",f:"Secretaria da Educação do Estado da Bahia (SEC)",u:"www.ba.gov.br/educacao"},
+ {logo:"img/prog-mais-estudo.png",alt:"Logomarca do Programa Mais Estudo",n:"Mais Estudo",r:"Monitoria feita por estudantes da rede estadual, com bolsa mensal, para fortalecer a aprendizagem entre colegas.",t:"Instituído pela Lei Estadual nº 14.306/2021, o Mais Estudo é a monitoria protagonizada por estudantes da rede estadual, na perspectiva da educação entre pares, com orientação de professores e bolsa mensal para os selecionados por edital. Podem participar estudantes do 8º e 9º ano do ensino fundamental e do ensino médio, conforme os critérios de cada edital.",f:"Secretaria da Educação do Estado da Bahia (SEC)",u:"www.ba.gov.br/educacao"}
+];
+$('#homeProg').innerHTML=CFG.programas.map((p,i)=>`<article class="card pg"><div class="lg"><img src="${p.logo}" alt="${p.alt}" loading="lazy"></div><div class="b"><h3>${p.n}</h3><p class="pr" id="pr${i}">${p.r}</p><p class="pt" id="pt${i}" hidden>${p.t}</p><button class="sm" aria-expanded="false" aria-controls="pt${i}" onclick="togProg(${i},this)">Saiba mais →</button><small class="fo">Fonte: ${p.f}, ${p.u}</small></div></article>`).join('');
+function togProg(i,b){const t=document.getElementById('pt'+i),o=t.hidden;t.hidden=!o;b.setAttribute('aria-expanded',o);b.textContent=o?'Ver menos ←':'Saiba mais →'}
 $('#mods').innerHTML=CFG.modalidades.map((m,i)=>`<div class="box ${['','r','b','n','g'][i%5]}"><h3>${m[0]}</h3><p>${m[1]}</p></div>`).join('');
 $('#cursos').innerHTML=CFG.cursos.map((c,i)=>`<div class="box ${['','r','b','n','g'][i%5]}"><h3>${c[0]}</h3><p>${c[1]}</p><button class="lk" onclick="curso(${i})">Ver curso</button></div>`).join('');
 function curso(i){const c=CFG.cursos[i],tbd='<span class="tbd">a confirmar</span>';
