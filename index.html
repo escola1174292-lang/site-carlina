@@ -255,6 +255,15 @@ body.hc .hero1::before,body.hc .hero1 .ph{display:none}
 .bn2 .dot{background:#b9c8e6}.bn2 .dot.on{background:var(--yellow)}
 .srch,.srch.show{display:none!important}
 .brand span{display:none!important}
+
+/* ===== seção 3: acessos rápidos (separada dos banners) ===== */
+.sec3{background:#fff;padding:44px 0;border-bottom:1px solid var(--line)}
+.sec3 .acc{margin-top:0;position:static}
+.sec3 .acc .grid{background:#fff;box-shadow:none;border:1px solid var(--line);padding:14px;gap:10px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.sec3 .acc a{border:1px solid transparent}
+.sec3 .acc a:hover{border-color:var(--line)}
+@media(max-width:1080px){.sec3 .acc .grid{grid-template-columns:repeat(2,1fr)}}
+body.hc .sec3{background:#000!important}
 </style>
 </head>
 <body>
@@ -292,7 +301,7 @@ body.hc .hero1::before,body.hc .hero1 .ph{display:none}
   </div>
  </section>
 
- <div class="wrap acc"><div class="grid" id="quick"></div></div>
+ <section class="sec3" aria-label="Acessos rápidos"><div class="wrap acc"><div class="grid" id="quick"></div></div></section>
 
 
  <section class="s"><div class="wrap">
