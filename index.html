@@ -82,6 +82,8 @@ section.s{padding:76px 0}
 .more{font:600 .95rem Poppins;color:var(--blue);border-bottom:2px solid var(--yellow);cursor:pointer;background:none;border-top:0;border-left:0;border-right:0}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .card{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:.25s;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.card.nc{align-self:start}
+.card.nc .b{flex:0 0 auto}
 .card:hover{transform:translateY(-5px);box-shadow:0 22px 44px rgba(11,42,99,.13)}
 .cov{aspect-ratio:3/2;background-size:cover;background-position:center;display:flex;align-items:end;padding:12px}
 .cov.a{background-image:linear-gradient(0deg,rgba(11,42,99,.85),transparent 70%),url(img/pat-azul.jpg)}
@@ -278,7 +280,7 @@ body.hc .sec3{background:#000!important}
 .detail.art{padding:clamp(18px,4vw,44px);max-width:980px;margin-left:auto;margin-right:auto}
 .art-t{font-size:clamp(1.6rem,3.4vw,2.4rem);line-height:1.18;margin:8px 0 22px;font-weight:700;color:var(--navy)}
 .art-lead{font-size:1.15rem;line-height:1.55;color:var(--mut);margin:-6px 0 24px;font-weight:500}
-.art-img{display:block;width:100%;height:auto;border-radius:18px;margin:0 0 28px}
+.art-img{display:block;width:100%;height:auto;aspect-ratio:5/2;object-fit:cover;border-radius:18px;margin:0 0 28px}
 .art-b{max-width:none;margin:0;font-size:1.06rem;line-height:1.75;color:var(--ink);text-align:justify;hyphens:none}
 .art-b p{margin:0 0 1.1em}
 .art-b h3{font-size:1.25rem;margin:1.6em 0 .6em;color:var(--navy);text-align:left}
@@ -488,7 +490,7 @@ const CFG={
   {id:"etn",n:"Educação para as Relações Étnico-Raciais",d:"Formação e atividades pedagógicas com a comunidade escolar."},
   {id:"lid",n:"Liderança e protagonismo estudantil",d:"Grêmio Estudantil e Agência de Notícias Jovem Conecta."}],
  noticias:[
-  {t:"Egressos do Colégio Carlina conquistam vaga em mestrados da UNEB e da UFS",c:"Premiações e reconhecimentos",y:2026,m:12,mod:"",tur:"",p:"",cv:"a",cover:"img/noticia-egressos-capa.jpg",img:"img/noticia-egressos-interna.jpg",alt:"Os três egressos do Carlina aprovados em mestrados: Thiago Matheus, Sthefanny Rayale e Lucas Rick, com becas de formatura.",r:"Três egressos do Carlina, formados em Pedagogia e Administração, foram aprovados em mestrados da UNEB e da UFS.",body:`<p>A comunidade do Colégio Estadual Carlina Barbosa de Deus tem motivos de sobra para comemorar. Três egressos da escola foram aprovados em programas de mestrado de universidades públicas. Sthefanny Rayale Amaral Araújo e Lucas Henrique da Silva, o Lucas Rick, foram aprovados no Programa de Pós-Graduação da Universidade do Estado da Bahia (UNEB). Thiago Matheus conquistou sua vaga na Universidade Federal de Sergipe (UFS).</p>
+  {o:2,t:"Egressos do Colégio Carlina conquistam vaga em mestrados da UNEB e da UFS",c:"Premiações e reconhecimentos",y:2026,m:12,mod:"",tur:"",p:"",cv:"a",cover:"img/noticia-egressos-capa.jpg",img:"img/noticia-egressos-interna.jpg",alt:"Os três egressos do Carlina aprovados em mestrados: Thiago Matheus, Sthefanny Rayale e Lucas Rick, com becas de formatura.",r:"Três egressos do Carlina, formados em Pedagogia e Administração, foram aprovados em mestrados da UNEB e da UFS.",body:`<p>A comunidade do Colégio Estadual Carlina Barbosa de Deus tem motivos de sobra para comemorar. Três egressos da escola foram aprovados em programas de mestrado de universidades públicas. Sthefanny Rayale Amaral Araújo e Lucas Henrique da Silva, o Lucas Rick, foram aprovados no Programa de Pós-Graduação da Universidade do Estado da Bahia (UNEB). Thiago Matheus conquistou sua vaga na Universidade Federal de Sergipe (UFS).</p>
 <p>Os três têm algo em comum além da conquista. Todos estudaram no Carlina, e hoje levam a formação que começou nas salas de aula da escola para a pós-graduação.</p>
 <h3>Sthefanny Rayale, 1º lugar na Linha 2 do PPGESA</h3>
 <p>Egressa do Carlina e pedagoga formada pela UNEB, Sthefanny foi a primeira colocada na Linha 2 do PPGESA, Educação, Comunicação e Interculturalidade, com nota 8,41. O resultado mostra o peso de uma trajetória construída com estudo e dedicação, da educação básica pública até a pós-graduação.</p>
@@ -503,7 +505,7 @@ const CFG={
 <p>A aprovação dos três egressos mostra o que a escola pública é capaz de fazer. Eles saíram do Carlina, passaram pela graduação e agora chegam ao mestrado, o que reforça o compromisso do colégio com uma educação que acolhe, forma e abre caminhos.</p>
 <p>Para os estudantes que hoje estão no Carlina, essas trajetórias são uma lembrança de que o futuro se constrói com estudo, persistência e apoio. Todos os que passaram por aqui podem sonhar com os próximos passos e alcançá-los.</p>
 <p>A comunidade escolar parabeniza Sthefanny, Lucas e Thiago e deseja sucesso nesta nova etapa. O Carlina se orgulha de fazer parte da história de vocês.</p>`},
-  {t:"Colégio Carlina conquista o Selo ODS Educação 2026",c:"Premiações e reconhecimentos",y:2026,m:12,mod:"",tur:"",p:"",cv:"a",cover:"img/noticia-ods-capa.jpg",img:"img/noticia-ods-interna.jpg",alt:"Logomarca do Colégio Estadual Carlina Barbosa de Deus ao lado do Selo ODS Educação 2026.",lead:"Dois projetos, uma sala de aula digital e uma horta comunitária, levaram a escola ao reconhecimento do Instituto Selo Social.",r:"A escola recebeu o Selo ODS Educação 2026 por dois projetos: Google Classroom e horta comunitária.",body:`<p>O Colégio Estadual Carlina Barbosa de Deus tem um motivo especial para celebrar o fim de 2026. A escola recebeu o Selo ODS Educação 2026, concedido pelo Instituto Selo Social a instituições que colocam em prática, no dia a dia, os Objetivos de Desenvolvimento Sustentável da Agenda 2030 da ONU.</p>
+  {o:1,t:"Colégio Carlina conquista o Selo ODS Educação 2026",c:"Premiações e reconhecimentos",y:2026,m:12,mod:"",tur:"",p:"",cv:"a",cover:"img/noticia-ods-capa.jpg",img:"img/noticia-ods-interna.jpg",alt:"Logomarca do Colégio Estadual Carlina Barbosa de Deus ao lado do Selo ODS Educação 2026.",lead:"Dois projetos, uma sala de aula digital e uma horta comunitária, levaram a escola ao reconhecimento do Instituto Selo Social.",r:"A escola recebeu o Selo ODS Educação 2026 por dois projetos: Google Classroom e horta comunitária.",body:`<p>O Colégio Estadual Carlina Barbosa de Deus tem um motivo especial para celebrar o fim de 2026. A escola recebeu o Selo ODS Educação 2026, concedido pelo Instituto Selo Social a instituições que colocam em prática, no dia a dia, os Objetivos de Desenvolvimento Sustentável da Agenda 2030 da ONU.</p>
 <p>O reconhecimento veio por meio de dois projetos, aprovados pela avaliação do selo. Um nasceu dentro da sala de aula, com o uso do Google Classroom. O outro nasceu no pátio, com a horta escolar comunitária. Em comum, os dois mostram uma escola que ensina, inova e cuida do mundo ao redor.</p>
 <h3>O que é o Selo ODS</h3>
 <p>Os Objetivos de Desenvolvimento Sustentável são metas globais que tratam de temas como educação de qualidade, alimentação saudável, sustentabilidade, redução das desigualdades e cuidado com o meio ambiente. O selo reconhece as escolas que transformam esses objetivos em ações reais, com participação de estudantes, professores e comunidade.</p>
@@ -531,6 +533,7 @@ const CFG={
  galeria:["Eventos","Projetos","2026"]
 };
 const $=s=>document.querySelector(s);const ES=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const newsSorted=l=>[...l].sort((a,b)=>(b.y*100+b.m)-(a.y*100+a.m)||(b.o||0)-(a.o||0));
 const MES=["","janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
 /* ===== Navegação ===== */
 const views=['inicio','institucional','ensino','pedagogico','projetos','noticias','servicos','contato'];
@@ -560,8 +563,8 @@ bt.addEventListener('scroll',()=>{const i=Math.round(bt.scrollLeft/bt.clientWidt
 document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('.bn')){if(e.key==='ArrowLeft')bn(-1);if(e.key==='ArrowRight')bn(1)}});
 /* ===== Início ===== */
 $('#quick').innerHTML=CFG.acessos.map(a=>`<a href="#servicos"><i>${a[0]}</i>${a[1]}<small>${a[2]||'link a configurar'}</small></a>`).join('');
-const cardNews=n=>`<button class="card" onclick="openNews(${CFG.noticias.indexOf(n)})">${n.cover?`<div class="cov ph" style="background-image:url(${n.cover})" role="img" aria-label="${n.alt||""}"></div>`:`<div class="cov ${n.cv}"><span class="cat">${n.c}</span></div>`}<div class="b"><h3>${n.t}</h3>${n.cover?"":`<p>${n.r}</p><time>${MES[n.m]} de ${n.y}</time>`}<span class="sm">Saiba mais →</span></div></button>`;
-$('#homeNews').innerHTML=CFG.noticias.slice(0,3).map(cardNews).join('');
+const cardNews=n=>`<button class="card${n.cover?" nc":""}" onclick="openNews(${CFG.noticias.indexOf(n)})">${n.cover?`<div class="cov ph" style="background-image:url(${n.cover})" role="img" aria-label="${n.alt||""}"></div>`:`<div class="cov ${n.cv}"><span class="cat">${n.c}</span></div>`}<div class="b"><h3>${n.t}</h3>${n.cover?"":`<p>${n.r}</p><time>${MES[n.m]} de ${n.y}</time>`}<span class="sm">Saiba mais →</span></div></button>`;
+$('#homeNews').innerHTML=newsSorted(CFG.noticias).slice(0,3).map(cardNews).join('');
 $('#homeProj').innerHTML=[CFG.projetos[0],CFG.projetos[3],CFG.projetos[10]].map(p=>`<button class="card" onclick="showProj('${p.id}');go('projetos')"><div class="cov ${p.g?'g':'a'}"><span class="cat">Projeto</span></div><div class="b"><h3>${p.n}</h3><p>${p.d}</p><span class="sm">Ver projeto →</span></div></button>`).join('');
 /* institucional */
 $('#inst').innerHTML=CFG.inst.map((x,i)=>`<div class="box ${['','r','b','n'][i%4]}"><h3>${x[0]}</h3><p>${x[1]}</p><button class="lk" onclick="instD(${i})">Abrir</button></div>`).join('');
@@ -600,11 +603,11 @@ projs();showProj('horta');
 const F={y:"",m:"",mod:"",tur:"",p:"",c:""};
 function nf(){const opt=(arr,k,lab)=>`<select aria-label="${lab}" onchange="F.${k}=this.value;nl()"><option value="">${lab}</option>${arr.map(a=>`<option value="${a[0]}"${String(F[k])===String(a[0])?' selected':''}>${a[1]}</option>`).join('')}</select>`;
  $('#nf').innerHTML=opt([[2026,2026]],'y','Ano letivo')+opt(MES.slice(1).map((x,i)=>[i+1,x]),'m','Mês')+opt(CFG.modalidades.map(m=>[m[0],m[0]]),'mod','Modalidade')+opt([["Matutino","Matutino"],["Vespertino","Vespertino"],["Noturno","Noturno"]],'tur','Turno')+opt(CFG.projetos.map(p=>[p.id,p.n]),'p','Projeto')+opt(CFG.categorias.map(c=>[c,c]),'c','Categoria')}
-function nl(){const l=CFG.noticias.filter(n=>(!F.y||n.y==F.y)&&(!F.m||n.m==F.m)&&(!F.mod||n.mod===F.mod)&&(!F.tur||n.tur===F.tur)&&(!F.p||n.p===F.p)&&(!F.c||n.c===F.c)).sort((a,b)=>b.y*100+b.m-(a.y*100+a.m));
+function nl(){const l=newsSorted(CFG.noticias).filter(n=>(!F.y||n.y==F.y)&&(!F.m||n.m==F.m)&&(!F.mod||n.mod===F.mod)&&(!F.tur||n.tur===F.tur)&&(!F.p||n.p===F.p)&&(!F.c||n.c===F.c));
  $('#nl').innerHTML=l.length?l.map(cardNews).join(''):'<div class="empty" style="grid-column:1/-1">Nenhuma notícia com esses filtros ainda. Notícias sem turno informado não aparecem no filtro por turno.</div>'}
 function openNews(i){go('noticias');const n=CFG.noticias[i],d=$('#nD');
  if(n.body){$('#nf').style.display='none';$('#nl').style.display='none';d.style.display='block';d.className='detail art';
-  d.innerHTML=`<button class="btn n" onclick="closeNews()">← Voltar às notícias</button><h1 class="art-t" style="margin-top:22px">${n.t}</h1>${n.lead?`<p class="art-lead">${n.lead}</p>`:""}${n.img?`<img class="art-img" src="${n.img}" alt="${n.alt||""}" width="1600" height="900">`:""}<div class="art-b">${n.body}</div><button class="btn n" onclick="closeNews()">← Voltar às notícias</button>`;
+  d.innerHTML=`<button class="btn n" onclick="closeNews()">← Voltar às notícias</button><h1 class="art-t" style="margin-top:22px">${n.t}</h1>${n.lead?`<p class="art-lead">${n.lead}</p>`:""}${n.img?`<img class="art-img" src="${n.img}" alt="${n.alt||""}" width="1600" height="640">`:""}<div class="art-b">${n.body}</div><button class="btn n" onclick="closeNews()">← Voltar às notícias</button>`;
   setTimeout(()=>window.scrollTo({top:0,behavior:'smooth'}),80);return}
  d.className='detail';d.style.display='block';d.innerHTML=`<span class="eyebrow">${n.c} · ${MES[n.m]} de ${n.y}</span><h3>${n.t}</h3><p style="color:var(--mut);margin-top:8px">${n.r}</p><p class="note">Modelo de matéria: no site real entram capa com texto alternativo, texto completo, galeria com autorização de imagem e créditos.</p><button class="btn n" onclick="closeNews()">Fechar</button>`;setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'center'}),80)}
 function closeNews(){$('#nD').style.display='none';$('#nf').style.display='';$('#nl').style.display='';window.scrollTo({top:0})}
