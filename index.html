@@ -264,6 +264,13 @@ body.hc .hero1::before,body.hc .hero1 .ph{display:none}
 .sec3 .acc a:hover{border-color:var(--line)}
 @media(max-width:1080px){.sec3 .acc .grid{grid-template-columns:repeat(2,1fr)}}
 body.hc .sec3{background:#000!important}
+
+/* ===== banners em imagem + troca automática ===== */
+.bn2 .bn-track{align-items:stretch}
+.bn2 .slide{display:flex;align-items:stretch}
+.bn2 .slide .in{width:100%;display:flex;align-items:center}
+.bn2 .slide.sl-img{background:#fff}
+.bn2 .slide.sl-img img{display:block;width:100%;height:auto}
 </style>
 </head>
 <body>
@@ -295,6 +302,7 @@ body.hc .sec3{background:#000!important}
  <section class="bn bn2" aria-roledescription="carrossel" aria-label="Destaques">
   <div class="wrap">
    <div class="bn-track" id="bt">
+    <div class="slide sl-img"><img src="img/banner-matricula.jpg" alt="Matrículas abertas 2027, de 11 a 19 de janeiro. Vem ser Carlina! Modalidades: Ensino Médio e Educação Profissional e Tecnológica. Cursos técnicos: Administração, Recursos Humanos, Serviços Jurídicos e Nutrição e Dietética. Turnos: matutino, vespertino, noturno e integral." width="2048" height="682"></div>
     <div class="slide s3"><div class="in odsb"><div class="selo-faixa"><img src="img/brasao-c.png" alt="Colégio Estadual Carlina Barbosa de Deus"><div class="st"><h2>Escola com Selo ODS</h2><p>O Colégio Estadual Carlina Barbosa de Deus é uma instituição certificada pelo Selo ODS Educação 2026, do Instituto Selo Social, graças a projetos que conectam a escola aos Objetivos de Desenvolvimento Sustentável.</p></div><img src="img/selo-ods.jpg" alt="Selo ODS Educação 2026"></div></div></div>
    </div>
    <div class="bn-ctl" id="bctl"><button class="arr" aria-label="Destaque anterior" onclick="bn(-1)">‹</button><span id="dots" style="display:flex;gap:8px;align-items:center"></span><button class="arr" aria-label="Próximo destaque" onclick="bn(1)">›</button></div>
@@ -496,6 +504,13 @@ let fs=0;function fz(d){fs=d===0?0:Math.max(-1,Math.min(3,fs+d));document.docume
 let bi=0;const bt=$('#bt'),slides=bt.children.length;
 $('#dots').innerHTML=[...Array(slides)].map((_,i)=>`<button class="dot${i?'':' on'}" aria-label="Ir ao destaque ${i+1}" onclick="bnTo(${i})"></button>`).join('');
 if(slides<2){const c=document.getElementById('bctl');if(c)c.classList.add('one')}
+
+/* troca automática a cada 5 s, pausa com mouse/toque/foco */
+(function(){if(slides<2||matchMedia('(prefers-reduced-motion:reduce)').matches)return;let pause=false;const box=document.querySelector('.bn2');
+['mouseenter','focusin','touchstart'].forEach(e=>box.addEventListener(e,()=>pause=true,{passive:true}));
+['mouseleave','focusout'].forEach(e=>box.addEventListener(e,()=>pause=false));
+box.addEventListener('touchend',()=>setTimeout(()=>pause=false,4000),{passive:true});
+setInterval(()=>{if(!pause&&!document.hidden)bn(1)},5000)})();
 function bnTo(i){bi=(i+slides)%slides;bt.scrollTo({left:bt.clientWidth*bi,behavior:'smooth'});dots()}
 function bn(d){bnTo(bi+d)}
 function dots(){document.querySelectorAll('.dot').forEach((x,i)=>x.classList.toggle('on',i===bi))}
