@@ -274,10 +274,10 @@ body.hc .sec3{background:#000!important}
 
 /* ===== matéria completa ===== */
 .cov.ph{background-size:cover;background-position:center;padding:0}
-.detail.art{padding:clamp(18px,4vw,44px);max-width:980px;margin-left:auto;margin-right:auto}
+.detail.art{background:#f7f7f7 url(img/bg-materia.jpg) center/700px repeat;padding:clamp(18px,4vw,44px);max-width:980px;margin-left:auto;margin-right:auto}
 .art-t{font-size:clamp(1.6rem,3.4vw,2.4rem);line-height:1.18;margin:8px 0 22px;font-weight:700;color:var(--navy)}
 .art-img{display:block;width:100%;height:auto;border-radius:18px;margin:0 0 28px}
-.art-b{max-width:760px;margin:0 auto;font-size:1.06rem;line-height:1.75;color:var(--ink);text-align:justify;hyphens:none}
+.art-b{max-width:none;margin:0;font-size:1.06rem;line-height:1.75;color:var(--ink);text-align:justify;hyphens:none}
 .art-b p{margin:0 0 1.1em}
 .art-b h3{font-size:1.25rem;margin:1.6em 0 .6em;color:var(--navy);text-align:left}
 .detail.art .btn{margin-top:6px}.detail.art>.btn:last-child{margin-top:26px}
@@ -544,7 +544,7 @@ bt.addEventListener('scroll',()=>{const i=Math.round(bt.scrollLeft/bt.clientWidt
 document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('.bn')){if(e.key==='ArrowLeft')bn(-1);if(e.key==='ArrowRight')bn(1)}});
 /* ===== Início ===== */
 $('#quick').innerHTML=CFG.acessos.map(a=>`<a href="#servicos"><i>${a[0]}</i>${a[1]}<small>${a[2]||'link a configurar'}</small></a>`).join('');
-const cardNews=n=>`<button class="card" onclick="openNews(${CFG.noticias.indexOf(n)})">${n.cover?`<div class="cov ph" style="background-image:url(${n.cover})" role="img" aria-label="${n.alt||""}"></div>`:`<div class="cov ${n.cv}"><span class="cat">${n.c}</span></div>`}<div class="b">${n.cover?`<span class="eyebrow" style="font-size:.72rem">${n.c}</span>`:""}<h3>${n.t}</h3><p>${n.r}</p><time>${MES[n.m]} de ${n.y}</time><span class="sm">Saiba mais →</span></div></button>`;
+const cardNews=n=>`<button class="card" onclick="openNews(${CFG.noticias.indexOf(n)})">${n.cover?`<div class="cov ph" style="background-image:url(${n.cover})" role="img" aria-label="${n.alt||""}"></div>`:`<div class="cov ${n.cv}"><span class="cat">${n.c}</span></div>`}<div class="b"><h3>${n.t}</h3>${n.cover?"":`<p>${n.r}</p><time>${MES[n.m]} de ${n.y}</time>`}<span class="sm">Saiba mais →</span></div></button>`;
 $('#homeNews').innerHTML=CFG.noticias.slice(0,3).map(cardNews).join('');
 $('#homeProj').innerHTML=[CFG.projetos[0],CFG.projetos[3],CFG.projetos[10]].map(p=>`<button class="card" onclick="showProj('${p.id}');go('projetos')"><div class="cov ${p.g?'g':'a'}"><span class="cat">Projeto</span></div><div class="b"><h3>${p.n}</h3><p>${p.d}</p><span class="sm">Ver projeto →</span></div></button>`).join('');
 /* institucional */
@@ -588,7 +588,7 @@ function nl(){const l=CFG.noticias.filter(n=>(!F.y||n.y==F.y)&&(!F.m||n.m==F.m)&
  $('#nl').innerHTML=l.length?l.map(cardNews).join(''):'<div class="empty" style="grid-column:1/-1">Nenhuma notícia com esses filtros ainda. Notícias sem turno informado não aparecem no filtro por turno.</div>'}
 function openNews(i){go('noticias');const n=CFG.noticias[i],d=$('#nD');
  if(n.body){$('#nf').style.display='none';$('#nl').style.display='none';d.style.display='block';d.className='detail art';
-  d.innerHTML=`<button class="btn n" onclick="closeNews()">← Voltar às notícias</button><span class="eyebrow" style="display:block;margin-top:18px">${n.c} · ${MES[n.m]} de ${n.y}</span><h1 class="art-t">${n.t}</h1>${n.img?`<img class="art-img" src="${n.img}" alt="${n.alt||""}" width="1600" height="900">`:""}<div class="art-b">${n.body}</div><button class="btn n" onclick="closeNews()">← Voltar às notícias</button>`;
+  d.innerHTML=`<button class="btn n" onclick="closeNews()">← Voltar às notícias</button><h1 class="art-t" style="margin-top:22px">${n.t}</h1>${n.img?`<img class="art-img" src="${n.img}" alt="${n.alt||""}" width="1600" height="900">`:""}<div class="art-b">${n.body}</div><button class="btn n" onclick="closeNews()">← Voltar às notícias</button>`;
   setTimeout(()=>window.scrollTo({top:0,behavior:'smooth'}),80);return}
  d.className='detail';d.style.display='block';d.innerHTML=`<span class="eyebrow">${n.c} · ${MES[n.m]} de ${n.y}</span><h3>${n.t}</h3><p style="color:var(--mut);margin-top:8px">${n.r}</p><p class="note">Modelo de matéria: no site real entram capa com texto alternativo, texto completo, galeria com autorização de imagem e créditos.</p><button class="btn n" onclick="closeNews()">Fechar</button>`;setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'center'}),80)}
 function closeNews(){$('#nD').style.display='none';$('#nf').style.display='';$('#nl').style.display='';window.scrollTo({top:0})}
